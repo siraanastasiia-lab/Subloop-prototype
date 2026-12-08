@@ -15,7 +15,7 @@
   --onPrimary: #11281a; /* Supporting token. Label and icon on primaryFill (17.4:1 Light, 15.6:1 Dark). */
   --darkbrand: #11281a; /* Brand only: the app icon background and the ground behind the logo. Lime accent and white sit on it (accent 9.8:1, white 15.6:1). Not for UI surfaces. */
   --success: #487100; /* Confirmed and verified states: a field that validated, a cancellation that went through. Text and icons on background, surface and fill: 4.7:1 or more Light, 7.4:1 or more Dark. Always with checkmark.circle.fill and a word. */
-  --warning: #ff9c1c; /* Something needs a look soon: a price went up, a trial ends in 3 days. Text and icons on background, surface and fill: 4.6:1 or more Light (4.8:1 on background, 5.2:1 on surface), 8.3:1 or more Dark. Always with exclamationmark.circle and a word, which also set it apart from danger. */
+  --warning: #a85a00; /* Something needs a look soon: a price went up. Text and icons. 5.1:1 on surface, 4.7:1 on background (was #ff9c1c, 2.1:1). Always with an icon and a word. */
   --danger: #b4432f; /* Destructive and irreversible actions only (Delete all data), and real errors. A calm brick, not alarm red; never used for spending amounts. Text and icons on background, surface and fill: 4.9:1 or more Light, 6.2:1 or more Dark. Always with an icon and a word. */
   --confidenceHigh: #487100; /* AI confidence, high: label and checkmark.seal.fill icon. On confidenceHighBg 5.9:1 Light, 10.3:1 Dark; on surface 6.6:1 / 12.8:1. */
   --confidenceHighBg: #eef7d2; /* Pill behind the high-confidence badge. */
@@ -102,8 +102,8 @@
   --text-callout: 400 16px/21px var(--font-sans); /* Explanations under titles, empty states (.callout). */
   --text-subheadline: 400 15px/20px var(--font-sans); /* Row secondary lines, legend names (.subheadline). */
   --text-footnote: 400 13px/18px var(--font-sans); /* Field labels, card eyebrows, privacy notes (.footnote). */
-  --text-caption: 500 12px/16px var(--font-sans); /* Badges, chart axis text, /mo suffixes (.caption, medium). The floor: nothing smaller. */
-  --text-amountLarge: 700 34px/41px var(--font-sans); /* The monthly total on the summary card. Tabular digits: .monospacedDigit() in SwiftUI, font-variant-numeric: tabular-nums on the web. */
+  --text-caption: 500 13px/18px var(--font-sans); /* Badges, /mo suffixes, small emphasised labels (.caption, medium). The floor: nothing smaller. */
+  --text-amountLarge: 700 40px/46px var(--font-sans); /* The monthly total on the Home summary card. Tabular digits. */
   --text-amount: 600 17px/22px var(--font-sans); /* Price in a subscription row, right-aligned. Tabular digits. */
   --text-amountSmall: 500 15px/20px var(--font-sans); /* Chart legend values, totals inside sentences. Tabular digits. */
 }
@@ -165,15 +165,15 @@
 }
 .caption {
   font-family: var(--font-sans);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 13px;
+  line-height: 18px;
   font-weight: 500;
   letter-spacing: 0;
 }
 .amountLarge {
   font-family: var(--font-sans);
-  font-size: 34px;
-  line-height: 41px;
+  font-size: 40px;
+  line-height: 46px;
   font-weight: 700;
   letter-spacing: 0;
 }
