@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Subloop">
+<meta name="theme-color" content="#f5f5f5">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="blob/f24b6170607ed086a9a32bb7b9705eb9.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<style>html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#f5f5f5;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
+<title>Subloop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/subscriptiontracker/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#487100}a:hover{color:#1a1a1a}
+button,a,input{cursor:pointer;-webkit-tap-highlight-color:transparent}
+input{cursor:text}
+.sl-chatin{transition:border-color .2s ease,box-shadow .2s ease}
+.sl-chatin::placeholder{color:var(--textSecondary,#6b6b6b);opacity:1}
+.sl-chatin:focus{border-color:var(--textPrimary,#1a1a1a)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand,#b3db5f) 45%,transparent)!important}
+button{transition:transform .18s cubic-bezier(.2,.8,.2,1),opacity .18s ease,background-color .25s ease,color .25s ease,box-shadow .25s ease}
+button:active{transform:scale(.96);opacity:.85}
+.sl-fade{animation:sl-fade .32s cubic-bezier(.2,.8,.2,1) backwards}
+.sl-push{animation:sl-push .36s cubic-bezier(.2,.8,.2,1) backwards}
+.sl-rise{animation:sl-rise .42s cubic-bezier(.2,.8,.2,1) backwards}
+.sl-check{animation:sl-check .38s cubic-bezier(.3,1.6,.5,1) backwards}
+.sl-dim{animation:sl-dim .22s ease-out backwards}
+.sl-toast{animation:sl-toast .32s cubic-bezier(.3,1.3,.5,1) backwards}
+.sl-donut{animation:sl-donut .8s cubic-bezier(.2,.8,.2,1) backwards}
+.sl-bub-me{transform-origin:100% 100%;animation:sl-bub .3s cubic-bezier(.3,1.3,.5,1) backwards}
+.sl-bub-ai{transform-origin:0 100%;animation:sl-bub .3s cubic-bezier(.3,1.3,.5,1) backwards}
+@keyframes sl-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sl-push{from{opacity:.4;transform:translateX(48px)}to{opacity:1;transform:none}}
+@keyframes sl-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sl-check{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes sl-dim{from{opacity:0}to{opacity:1}}
+@keyframes sl-toast{from{opacity:0;transform:translate(-50%,16px) scale(.94)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes sl-donut{from{opacity:0;transform:rotate(-200deg) scale(.85)}to{opacity:1;transform:rotate(-90deg)}}
+@keyframes sl-bub{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes sl-menu{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes sl-drop{from{transform:translateY(-130%)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){.sl-fade,.sl-push,.sl-rise,.sl-check,.sl-dim,.sl-toast,.sl-donut,.sl-bub-me,.sl-bub-ai{animation:none!important}button:active{transform:none}}
+.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+@keyframes sl-spin{to{transform:rotate(360deg)}}
+@keyframes sl-dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes sl-in{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sl-pop{from{transform:scale(1.15);opacity:0}to{transform:none;opacity:1}}
+@keyframes sl-up{from{transform:translateY(100%)}to{transform:none}}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; border-radius: 0; background: var(--background, #f5f5f5); color: var(--textPrimary, #1a1a1a); font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, system-ui, 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased">
+
+<!-- ============ ONBOARDING ============ -->
+<sc-if value="{{isOnb}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; inset: 0">
+<div style="position: absolute; top: 54px; left: 20px; right: 12px; height: 44px; display: flex; align-items: center; justify-content: space-between">
+<img src="blob/f24b6170607ed086a9a32bb7b9705eb9.svg" alt="Subloop" style="width: 32px; height: 32px; display: block">
+<button onClick="{{goImport}}" style="min-width: 44px; height: 44px; padding: 0 8px; border: 0; background: none; font: inherit; font-size: 17px; font-weight: 600; color: var(--textButton, #11281a)">Skip</button>
+</div>
+
+<sc-if value="{{onb1}}" hint-placeholder-val="{{true}}">
+<div aria-hidden="true" class="sl-fade" style="position: absolute; top: 140px; left: 20px; right: 20px; height: 300px">
+<div style="position: absolute; top: 10px; left: 10px; right: 10px; transform: rotate(-4deg); background: var(--surface, #ffffff); border-radius: 24px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08))">
+<span style="width: 40px; height: 40px; border-radius: 8px; background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; overflow: hidden"><svg viewBox="0 0 40 40" role="img" aria-label="Netflix logo" style="width: 100%; height: 100%; display: block"><rect width="40" height="40" rx="9" fill="#000000"></rect><path d="M13 8h4.2l6.6 17.6V8H28v24.2c-1.4-.2-2.8-.3-4.2-.4L17.2 14.6v17.2c-1.4.1-2.8.3-4.2.5z" fill="#E50914"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 17px; line-height: 22px; font-weight: 600">Netflix</span><span style="display: flex; align-items: center; gap: 6px; font-size: 15px; line-height: 20px; color: var(--textSecondary, #6b6b6b)"><span style="width: 8px; height: 8px; border-radius: 999px; background: var(--categoryStreaming, #d0477f)"></span>Streaming</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="font-size: 17px; font-weight: 600">₴299<span style="font-size: 12px; font-weight: 500; color: var(--textSecondary, #6b6b6b)">/mo</span></span><span style="height: 24px; padding: 0 8px; border-radius: 999px; background: var(--confidenceHighBg, #eef7d2); color: var(--confidenceHigh, #487100); font-size: 12px; font-weight: 500; display: inline-flex; align-items: center">High</span></span>
+</div>
+<div style="position: absolute; top: 105px; left: 0; right: 0; transform: rotate(1.5deg); background: var(--surface, #ffffff); border-radius: 24px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08))">
+<span style="width: 40px; height: 40px; border-radius: 8px; background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; overflow: hidden"><svg viewBox="0 0 24 24" role="img" aria-label="Spotify logo" style="width: 72%; height: 72%; display: block"><circle cx="12" cy="12" r="12" fill="#1ED760"></circle><path d="M5.8 9.1c4.1-1.2 8.9-.9 12.4 1.2M6.6 12.6c3.4-1 7.1-.7 10 1M7.4 15.9c2.6-.7 5.5-.5 7.7.8" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 17px; line-height: 22px; font-weight: 600">Spotify</span><span style="display: flex; align-items: center; gap: 6px; font-size: 15px; line-height: 20px; color: var(--textSecondary, #6b6b6b)"><span style="width: 8px; height: 8px; border-radius: 999px; background: var(--categoryMusic, #3d8a00)"></span>Music</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="font-size: 17px; font-weight: 600">₴299<span style="font-size: 12px; font-weight: 500; color: var(--textSecondary, #6b6b6b)">/mo</span></span><span style="height: 24px; padding: 0 8px; border-radius: 999px; background: var(--confidenceHighBg, #eef7d2); color: var(--confidenceHigh, #487100); font-size: 12px; font-weight: 500; display: inline-flex; align-items: center">High</span></span>
+</div>
+<div style="position: absolute; top: 200px; left: 14px; right: 6px; transform: rotate(-1.5deg); background: var(--surface, #ffffff); border-radius: 24px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08))">
+<span style="width: 40px; height: 40px; border-radius: 8px; background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600">L</span>
+<span style="flex: 1; display: flex; flex-direction: column; min-width: 0"><span style="font-size: 15px; line-height: 22px; font-weight: 600">LIQPAY*SPORTLIFE</span><span style="font-size: 15px; line-height: 20px; color: var(--textSecondary, #6b6b6b)">Is this a subscription?</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="font-size: 17px; font-weight: 600">₴1,050</span><span style="height: 24px; padding: 0 8px; border-radius: 999px; background: var(--confidenceLowBg, #eceef1); color: var(--confidenceLow, #555b66); font-size: 12px; font-weight: 500; display: inline-flex; align-items: center">Review</span></span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{onb2}}" hint-placeholder-val="{{false}}">
+<section aria-label="Example: 3,857 hryvnias a month from 6 subscriptions" class="sl-fade" style="position: absolute; top: 110px; left: 20px; right: 20px; background: var(--surface, #ffffff); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 12px; line-height: 16px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--fill, #f0f0f0); color: var(--textSecondary, #6b6b6b)">Example · 6 subscriptions</span>
+<span style="font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums">₴3,857<span style="font-size: 12px; font-weight: 500; color: var(--textSecondary, #6b6b6b)">/mo</span></span>
+</div>
+<div aria-hidden="true" style="display: flex; gap: 2px; height: 10px; border-radius: 999px; overflow: hidden">
+<span style="flex: 399; background: var(--categoryStreaming, #d0477f)"></span><span style="flex: 199; background: var(--categoryMusic, #3d8a00)"></span><span style="flex: 119; background: var(--categoryCloud, #257de0)"></span><span style="flex: 840; background: var(--categoryAITools, #d9601c)"></span><span style="flex: 1250; background: var(--categorySoftware, #23968b)"></span><span style="flex: 1050; background: var(--categoryFitness, #6a4ce2)"></span>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{exSubs}}" as="r" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; height: 30px">
+<span style="width: 8px; height: 8px; border-radius: 999px; background: {{r.color}}"></span>
+<span style="flex: 1; font-size: 15px; line-height: 20px">{{r.name}}</span>
+<span style="font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums">{{r.amount}}<span style="font-size: 12px; color: var(--textSecondary, #6b6b6b)">/mo</span></span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{onb3}}" hint-placeholder-val="{{false}}">
+<div class="sl-fade" style="position: absolute; top: 130px; left: 20px; right: 20px; height: 320px; display: flex; align-items: center; justify-content: center">
+<img src="blob/51e4a3633f6cda2d970568aa83b54977.png" alt="" style="width: 212px; max-width: 100%; height: auto; display: block">
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: var(--surfaceElevated, #ffffff); border-radius: 24px 24px 0 0; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08))">
+<div style="height: 44px; display: flex; align-items: center; gap: 0; margin-left: -4px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+<button onClick="{{d.go}}" aria-label="{{d.label}}" style="height: 44px; border: 0; background: none; padding: 0 4px; display: flex; align-items: center"><span style="height: 8px; border-radius: 999px; transition: width .3s cubic-bezier(.2,.8,.2,1), background-color .3s ease, opacity .3s ease; width: {{d.w}}; background: {{d.bg}}; opacity: {{d.op}}"></span></button>
+</sc-for>
+</div>
+<sc-if value="{{onb1}}" hint-placeholder-val="{{true}}">
+<h1 class="sl-fade" style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; animation-delay: .06s">All your subscriptions in one place.</h1>
+<p style="margin: 0; font-size: 16px; line-height: 21px; color: var(--textSecondary, #6b6b6b)">Import a bank statement. AI finds every payment that repeats and explains why. You decide what to keep.</p>
+<button onClick="{{next}}" style="height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">Continue</button>
+</sc-if>
+<sc-if value="{{onb2}}" hint-placeholder-val="{{false}}">
+<h1 class="sl-fade" style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; animation-delay: .06s">You might be spending <span style="white-space: nowrap">₴46,284</span> a year</h1>
+<p style="margin: 0; display: flex; align-items: flex-start; gap: 8px; font-size: 15px; line-height: 20px; color: var(--textSecondary, #6b6b6b)">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z"></path><rect x="9" y="11" width="6" height="4.5" rx="1"></rect><path d="M10.2 11V9.6a1.8 1.8 0 0 1 3.6 0V11"></path></svg>
+<span>Your statement never leaves your phone.<br>No bank login, no account.</span>
+</p>
+<button onClick="{{next}}" style="height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">Continue</button>
+</sc-if>
+<sc-if value="{{onb3}}" hint-placeholder-val="{{false}}">
+<h1 class="sl-fade" style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; animation-delay: .06s">Get a heads-up 2 days before every charge.</h1>
+<p style="margin: 0; font-size: 16px; line-height: 21px; color: var(--textSecondary, #6b6b6b)">Turn on notifications and we’ll remind you<br>2 days before each charge. You decide if you still need it.</p>
+<button onClick="{{allowNotif}}" style="height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">Allow notifications</button>
+<button onClick="{{denyNotif}}" style="height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a)">Not now</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ IMPORT ============ -->
+<sc-if value="{{isImport}}" hint-placeholder-val="{{false}}">
+<div class="sl-fade" style="position: absolute; inset: 0">
+<div style="position: absolute; top: 54px; left: 20px; right: 12px; height: 44px; display: flex; align-items: center; justify-content: space-between">
+<img src="blob/f24b6170607ed086a9a32bb7b9705eb9.svg" alt="Subloop" style="width: 32px; height: 32px; display: block">
+<button onClick="{{later}}" style="min-width: 44px; height: 44px; padding: 0 8px; border: 0; background: none; font: inherit; font-size: 17px; font-weight: 600; color: var(--textButton, #11281a)">Later</button>
+</div>
+<div style="position: absolute; top: 118px; left: 20px; right: 20px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700">Add your subscriptions</h1>
+<p style="margin: 0; font-size: 16px; line-height: 21px; color: var(--textSecondary, #6b6b6b)">Choose how to start. You can add more any time.</p>
+</div>
+<div role="radiogroup" aria-label="How to add subscriptions" style="background: var(--surface, #ffffff); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<sc-for list="{{methods}}" as="m" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{m.sel}}" onClick="{{m.pick}}" style="width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 0 16px">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 8px; background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 20px; font-weight: 600">{{m.glyph}}</span>
+<span style="flex: 1; display: flex; flex-direction: column; padding: 14px 0; box-shadow: {{m.line}}"><span style="font-size: 17px; line-height: 22px; font-weight: 600">{{m.title}}</span><span style="font-size: 15px; line-height: 20px; color: var(--textSecondary, #6b6b6b)">{{m.sub}}</span></span>
+<span style="width: 22px; flex-shrink: 0">
+<sc-if value="{{m.sel}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: var(--accentText, #487100); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{showBanks}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="padding: 0 4px; font-size: 13px; line-height: 18px; color: var(--textSecondary, #6b6b6b)">Your bank</span>
+<div role="radiogroup" aria-label="Bank" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 999px; background: var(--fill, #f0f0f0)">
+<sc-for list="{{banks}}" as="b" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{b.sel}}" onClick="{{b.pick}}" style="height: 44px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; background: {{b.bg}}; color: {{b.fg}}">{{b.name}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<p style="margin: 0; padding: 0 4px; display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 18px; color: var(--textSecondary, #6b6b6b)">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z"></path><rect x="9" y="11" width="6" height="4.5" rx="1"></rect><path d="M10.2 11V9.6a1.8 1.8 0 0 1 3.6 0V11"></path></svg>
+Your statement never leaves your phone.<br>We read it here, and you confirm every subscription we find.
+</p>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 34px">
+<button onClick="{{startImport}}" style="width: 100%; height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">{{importCta}}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ PROCESSING ============ -->
+<sc-if value="{{isProcessing}}" hint-placeholder-val="{{false}}">
+<div class="sl-fade" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 0 32px; text-align: center">
+<div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 999px; border: 5px solid var(--fill, #f0f0f0); border-top-color: var(--brand, #b3db5f); animation: sl-spin 0.9s linear infinite; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">{{procTitle}}</h1>
+<p style="margin: 0; font-size: 16px; line-height: 21px; color: var(--textSecondary, #6b6b6b)">Looking for payments that repeat. This takes a few seconds.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-self: stretch; background: var(--surface, #ffffff); border-radius: 24px; padding: 16px; text-align: left">
+<sc-for list="{{procSteps}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px; color: {{p.fg}}">
+<span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 999px; background: {{p.dot}}; display: flex; align-items: center; justify-content: center; color: var(--onAccent, #1a1a1a); font-size: 11px; font-weight: 700">{{p.mark}}</span>{{p.text}}
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: var(--textSecondary, #6b6b6b)">Read on this phone. Nothing is uploaded.</p>
+</div>
+</sc-if>
+
+<!-- ============ AI REVIEW ============ -->
+<sc-if value="{{isReview}}" hint-placeholder-val="{{false}}">
+<div class="sl-fade" style="position: absolute; inset: 0">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 54px 20px 120px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; margin-left: -8px">
+<button onClick="{{reviewBack}}" style="height: 44px; padding: 0 8px; border: 0; background: none; font: inherit; font-size: 17px; font-weight: 600; color: var(--textButton, #11281a); display: flex; align-items: center; gap: 2px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M15 5l-7 7 7 7"></path></svg>Import</button>
+<span style="font-size: 15px; color: var(--textSecondary, #6b6b6b); font-variant-numeric: tabular-nums">{{progress}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700">{{reviewTitle}}</h1>
+<p style="margin: 0; font-size: 16px; line-height: 21px; color: var(--textSecondary, #6b6b6b)">Check each one. Nothing counts until you confirm it.</p>
+</div>
+<sc-if value="{{canBulk}}" hint-placeholder-val="{{true}}">
+<button onClick="{{confirmAllHigh}}" style="min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600; background: var(--textPrimary, #1a1a1a); color: var(--background, #f5f5f5); display: flex; align-items: center; justify-content: center; gap: 6px">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{bulkLabel}}</button>
+</sc-if>
+<sc-for list="{{reviewItems}}" as="c" hint-placeholder-count="4">
+<sc-if value="{{c.isHeader}}" hint-placeholder-val="{{false}}">
+<div class="sl-rise" style="display: flex; flex-direction: column; gap: 2px; padding: 8px 4px 0; animation-delay: {{c.dl}}">
+<h2 style="margin: 0; font-size: 17px; line-height: 22px; font-weight: 600; display: flex; align-items: center; gap: 6px">{{c.title}}</h2>
+<span style="font-size: 15px; line-height: 20px; color: var(--textSecondary, #6b6b6b)">{{c.sub}}</span>
+</div>
+</sc-if>
+<sc-if value="{{c.isCard}}" hint-placeholder-val="{{true}}">
+<div class="sl-rise" style="animation-delay: {{c.dl}}; background: var(--surface, #ffffff); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<div style="display: flex; align-items: center; gap: 12px; opacity: {{c.op}}; transition: opacity .3s ease">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 8px; background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; flex-shrink: 0; overflow: hidden"><sc-if value="{{c.nf}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 40 40" role="img" aria-label="Netflix logo" style="width: 100%; height: 100%; display: block"><rect width="40" height="40" rx="9" fill="#000000"></rect><path d="M13 8h4.2l6.6 17.6V8H28v24.2c-1.4-.2-2.8-.3-4.2-.4L17.2 14.6v17.2c-1.4.1-2.8.3-4.2.5z" fill="#E50914"></path></svg></sc-if><sc-if value="{{c.sp}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" role="img" aria-label="Spotify logo" style="width: 72%; height: 72%; display: block"><circle cx="12" cy="12" r="12" fill="#1ED760"></circle><path d="M5.8 9.1c4.1-1.2 8.9-.9 12.4 1.2M6.6 12.6c3.4-1 7.1-.7 10 1M7.4 15.9c2.6-.7 5.5-.5 7.7.8" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{c.hasLg}}" hint-placeholder-val="{{false}}"><img src="{{c.lg}}" alt="" style="width: 100%; height: 100%; display: block"></sc-if><sc-if value="{{c.plain}}" hint-placeholder-val="{{true}}">{{c.init}}</sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 17px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere">{{c.name}}</span>
+<span style="font-size: 13px; line-height: 18px; color: var(--textSecondary, #6b6b6b); overflow-wrap: anywhere">{{c.line2}}</span>
+</span>
+<span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">{{c.amount}}<span style="font-size: 12px; font-weight: 500; color: var(--textSecondary, #6b6b6b)">{{c.per}}</span></span>
+</div>
+<sc-if value="{{c.pending}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex">
+<sc-if value="{{c.hi}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--confidenceHighBg, #eef7d2); color: var(--confidenceHigh, #487100); font-size: 13px; font-weight: 500">High confidence</span></sc-if>
+<sc-if value="{{c.med}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--confidenceMediumBg, #fff2d6); color: var(--confidenceMedium, #8a5800); font-size: 13px; font-weight: 500">Medium confidence</span></sc-if>
+<sc-if value="{{c.low}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--confidenceLowBg, #eceef1); color: var(--confidenceLow, #555b66); font-size: 13px; font-weight: 500">Needs your review</span></sc-if>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 18px; display: flex; gap: 6px">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; fill: none; stroke: var(--textSecondary, #6b6b6b); stroke-width: 1.8; stroke-linejoin: round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>
+<span>{{c.why}}</span>
+</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button onClick="{{c.confirm}}" style="flex: 1 1 auto; height: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a); display: inline-flex; align-items: center; justify-content: center; gap: 6px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{c.confirmLabel}}</button>
+<button onClick="{{c.edit}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a)">Edit</button>
+<button onClick="{{c.reject}}" style="flex: 1 1 auto; height: 44px; padding: 0 12px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; background: none; color: var(--textButton, #11281a); display: inline-flex; align-items: center; justify-content: center; gap: 6px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round"><path d="M7 7l10 10M17 7L7 17"></path></svg>Not a subscription</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{c.done}}" hint-placeholder-val="{{false}}">
+<div class="sl-fade" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: -4px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: {{c.statusFg}}">
+<sc-if value="{{c.isConfirmed}}" hint-placeholder-val="{{true}}"><svg class="sl-check" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5" style="fill: none; stroke: var(--surface, #ffffff); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"></path></svg></sc-if>
+<sc-if value="{{c.isRejected}}" hint-placeholder-val="{{false}}"><svg class="sl-check" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg></sc-if>
+{{c.statusText}}</span>
+<button onClick="{{c.undo}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a)">Undo</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</sc-for>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px 34px; background: linear-gradient(to bottom, transparent, var(--background, #f5f5f5) 30%)">
+<button onClick="{{finishReview}}" style="width: 100%; height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">{{doneLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ TABS ============ -->
+<sc-if value="{{isTabs}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0">
+
+<!-- HOME -->
+<sc-if value="{{tabHome}}" hint-placeholder-val="{{true}}">
+<div class="scr sl-fade" style="position: absolute; inset: 0; overflow-y: auto; padding: 54px 20px 120px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: flex-end; height: 44px; position: relative">
+<button onClick="{{toggleMenu}}" aria-label="Add subscription" style="width: 52px; height: 52px; margin-top: -10px; flex-shrink: 0; border-radius: 999px; border: 0; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--surfaceElevated, #ffffff); color: var(--textPrimary, #1a1a1a); box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08)), 0 0 0 1px var(--separator, #e6e6e6)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+<h1 style="margin: 0; font-size: 34px; line-height: 41px; font-weight: 700">Home</h1>
+</div>
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}"><div class="sl-fade" style="margin: auto 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<img src="blob/510c779a5535c6f26284b147b368a100.png" alt="" style="width: 196px; max-width: 100%; height: auto; display: block; margin-bottom: 8px">
+<h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">No subscriptions yet</h2>
+<p style="margin: 0; font-size: 16px; line-height: 21px; color: var(--textSecondary, #6b6b6b)">Import a bank statement and we’ll spot the payments that repeat. Nothing is added until you confirm it.</p>
+<button onClick="{{goImport}}" style="margin-top: 12px; align-self: stretch; height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a); display: flex; align-items: center; justify-content: center; gap: 8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"></path><path d="M14 3v5h5v3"></path><circle cx="16.5" cy="16.5" r="3.5"></circle><path d="M19 19l2.5 2.5"></path></svg>Import bank statement</button>
+<button onClick="{{openManual}}" style="align-self: stretch; height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600; background: var(--surface, #ffffff); color: var(--textPrimary, #1a1a1a); display: flex; align-items: center; justify-content: center; gap: 8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg>Add one manually</button>
+</div></sc-if>
+
+<sc-if value="{{hasSubs}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<section aria-label="Spending summary" style="background: var(--surface, #ffffff); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<div style="display: flex; align-items: center; justify-content: space-between; margin: 0">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-size: 13px; color: var(--textSecondary, #6b6b6b)">December</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: var(--brand, #b3db5f); color: var(--onAccent, #1a1a1a)">{{activeLabel}}</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 6px"><span style="font-size: 40px; line-height: 46px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.5px">{{monthTotal}}</span><span style="font-size: 17px; color: var(--textSecondary, #6b6b6b)">/ month</span></p>
+<p style="margin: 0; font-size: 15px; line-height: 20px; font-weight: 500; color: var(--textSecondary, #6b6b6b); font-variant-numeric: tabular-nums">{{yearTotal}} / year</p>
+</div>
+<sc-if value="{{hasRise}}" hint-placeholder-val="{{true}}">
+<div style="height: 1px; background: var(--separator, #e6e6e6)"></div>
+<button onClick="{{openSpotify}}" style="border: 0; padding: 0; background: none; text-align: left; font: inherit; color: inherit; display: flex; align-items: center; gap: 12px; min-height: 44px">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: var(--warning, #ff9c1c); stroke-width: 1.8; stroke-linecap: round; flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5V13M12 16.3v.2"></path></svg>
+<span style="flex: 1; display: flex; flex-direction: column; font-size: 13px; line-height: 1.39; font-weight: 400; letter-spacing: 0px; font-style: normal; font-family: &quot;Space Grotesk&quot;, -apple-system, BlinkMacSystemFont, system-ui, &quot;Helvetica Neue&quot;, Arial, sans-serif"><span style="font-size: 15px; line-height: 20px; font-weight: 600">+₴99 since November</span><span style="font-size: 13px; line-height: 18px; color: var(--textSecondary, #6b6b6b)">Spotify price went up</span></span>
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; fill: none; stroke: var(--textSecondary, #6b6b6b); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M9.5 6l6 6-6 6"></path></svg>
+</button>
+</sc-if>
+</section>
+<p style="margin: 0; padding: 0 4px; display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: var(--textSecondary, #6b6b6b)">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z"></path><rect x="9" y="11" width="6" height="4.5" rx="1"></rect><path d="M10.2 11V9.6a1.8 1.8 0 0 1 3.6 0V11"></path></svg>
+<span>Your statement never leaves your phone.</span>
+</p>
+</div>
+
+<sc-if value="{{hasPending}}" hint-placeholder-val="{{true}}">
+<button onClick="{{openReview}}" style="border: 0; font: inherit; text-align: left; display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 24px; color: var(--textPrimary, #1a1a1a); background-color: var(--infoBg, #e4effc)">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--confidenceLow, #555b66)">Needs your review</span>
+<span style="font-size: 17px; line-height: 22px; font-weight: 600">{{pendingTitle}}</span>
+<span style="font-size: 15px; line-height: 20px; color: var(--confidenceLow, #555b66)">Confirm or dismiss them. Your totals don’t change until you do.</span>
+</span>
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; fill: none; stroke: var(--confidenceLow, #555b66); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0"><path d="M9.5 6l6 6-6 6"></path></svg>
+</button>
+</sc-if>
+
+<section aria-label="Coming up" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px">
+<h2 style="margin: 0; font-size: 17px; line-height: 22px; font-weight: 600">Coming up</h2>
+<span style="font-size: 15px; color: var(--textSecondary, #6b6b6b); font-variant-numeric: tabular-nums">{{weekLabel}}</span>
+</div>
+<div style="background: var(--surface, #ffffff); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<sc-for list="{{upcoming}}" as="u" hint-placeholder-count="4">
+<button onClick="{{u.open}}" class="sl-rise" style="animation-delay: {{u.dl}}; width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px; box-sizing: border-box">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 8px; background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; flex-shrink: 0; overflow: hidden"><sc-if value="{{u.nf}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 40 40" role="img" aria-label="Netflix logo" style="width: 100%; height: 100%; display: block"><rect width="40" height="40" rx="9" fill="#000000"></rect><path d="M13 8h4.2l6.6 17.6V8H28v24.2c-1.4-.2-2.8-.3-4.2-.4L17.2 14.6v17.2c-1.4.1-2.8.3-4.2.5z" fill="#E50914"></path></svg></sc-if><sc-if value="{{u.sp}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" role="img" aria-label="Spotify logo" style="width: 72%; height: 72%; display: block"><circle cx="12" cy="12" r="12" fill="#1ED760"></circle><path d="M5.8 9.1c4.1-1.2 8.9-.9 12.4 1.2M6.6 12.6c3.4-1 7.1-.7 10 1M7.4 15.9c2.6-.7 5.5-.5 7.7.8" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{u.hasLg}}" hint-placeholder-val="{{false}}"><img src="{{u.lg}}" alt="" style="width: 100%; height: 100%; display: block"></sc-if><sc-if value="{{u.plain}}" hint-placeholder-val="{{true}}">{{u.init}}</sc-if></span>
+<span style="flex: 1; display: flex; flex-direction: column; padding: 12px 0; min-width: 0; box-shadow: {{u.line}}">
+<span style="font-size: 17px; line-height: 22px; font-weight: 600">{{u.name}}</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 15px; line-height: 20px; color: var(--textSecondary, #6b6b6b)"><span style="width: 8px; height: 8px; border-radius: 999px; background: {{u.dot}}; flex-shrink: 0"></span>{{u.when}}</span>
+</span>
+<span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">{{u.amount}}</span>
+<span style="width: 20px; display: flex; justify-content: center; color: var(--textSecondary, #6b6b6b)">
+<sc-if value="{{u.bell}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 24 24" aria-label="Reminder on" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg></sc-if>
+</span>
+</button>
+</sc-for>
+<sc-if value="{{noUpcoming}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 20px 16px; font-size: 15px; color: var(--textSecondary, #6b6b6b)">Nothing charges in the next 7 days.</p></sc-if>
+</div>
+</section>
+
+<section aria-label="By category" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px">
+<h2 style="margin: 0; font-size: 17px; line-height: 22px; font-weight: 600">By category</h2>
+<span style="font-size: 15px; color: var(--textSecondary, #6b6b6b)">December</span>
+</div>
+<div style="background: var(--surface, #ffffff); border-radius: 24px; padding: 20px 16px 8px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<div style="position: relative; width: 160px; height: 160px; align-self: center">
+<svg viewBox="0 0 160 160" role="img" aria-label="Donut chart of monthly spend by category" class="sl-donut" style="width: 160px; height: 160px; transform: rotate(-90deg)">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5"><circle cx="80" cy="80" r="68" style="fill: none; stroke-width: 24px; stroke: {{c.color}}; stroke-dasharray: {{c.dash}}; stroke-dashoffset: {{c.offset}}"></circle></sc-for>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span style="font-size: 12px; font-weight: 500; color: var(--textSecondary, #6b6b6b)">Total</span>
+<span style="font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums">{{monthTotal}}</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+<button onClick="{{c.open}}" style="border: 0; background: none; font: inherit; color: inherit; text-align: left; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px">
+<span style="width: 8px; height: 8px; border-radius: 999px; background: {{c.color}}; flex-shrink: 0"></span>
+<span style="flex: 1; font-size: 15px">{{c.name}}</span>
+<span style="font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums">{{c.amount}}</span>
+<span style="width: 46px; text-align: right; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--textSecondary, #6b6b6b)">{{c.pct}}</span>
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; fill: none; stroke: var(--textSecondary, #6b6b6b); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M9.5 6l6 6-6 6"></path></svg>
+</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<sc-if value="{{hasOverlap}}" hint-placeholder-val="{{true}}">
+<section aria-label="Insight" style="background: var(--surface, #ffffff); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 8px; background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--textSecondary, #6b6b6b)"><svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-size: 17px; line-height: 22px; font-weight: 600">2 streaming services overlap</p>
+<p style="margin: 0; font-size: 15px; line-height: 20px; color: var(--textSecondary, #6b6b6b)">Netflix and MEGOGO cost ₴498/mo together.</p>
+</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-left: 52px">
+<span style="font-size: 13px; line-height: 18px; color: var(--textSecondary, #6b6b6b)">We never cancel anything for you.</span>
+<button onClick="{{openMegogo}}" style="min-height: 44px; border: 0; background: none; font: inherit; font-size: 17px; font-weight: 600; color: var(--textButton, #11281a)">Review</button>
+</div>
+</section>
+</sc-if>
+</sc-if>
+</div>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{toggleMenu}}" class="sl-dim" style="position: absolute; inset: 0; background: rgba(0,0,0,0.12)"></div>
+<div role="menu" style="position: absolute; top: 104px; right: 20px; width: 250px; border-radius: 20px; overflow: hidden; background: var(--surfaceElevated, #ffffff); box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.14)), 0 0 0 1px var(--separator, #e6e6e6); transform-origin: 100% 0; animation: sl-menu .26s cubic-bezier(.3,1.3,.5,1)">
+<button role="menuitem" onClick="{{menuImport}}" style="width: 100%; min-height: 52px; border: 0; background: none; font: inherit; font-size: 17px; color: inherit; text-align: left; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: inset 0 -1px 0 var(--separator, #e6e6e6)">Import a statement<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"></path><path d="M14 3v5h5"></path></svg></button>
+<button role="menuitem" onClick="{{menuManual}}" style="width: 100%; min-height: 52px; border: 0; background: none; font: inherit; font-size: 17px; color: inherit; text-align: left; padding: 0 16px; display: flex; align-items: center; justify-content: space-between">Add manually<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+</sc-if>
+</sc-if>
+
+<!-- SUBSCRIPTIONS -->
+<sc-if value="{{tabSubs}}" hint-placeholder-val="{{false}}">
+<div class="scr sl-fade" style="position: absolute; inset: 0; overflow-y: auto; padding: 54px 20px 120px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: flex-end; height: 44px">
+<button onClick="{{openManual}}" aria-label="Add subscription" style="width: 52px; height: 52px; margin-top: -10px; flex-shrink: 0; border-radius: 999px; border: 0; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--surfaceElevated, #ffffff); color: var(--textPrimary, #1a1a1a); box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08)), 0 0 0 1px var(--separator, #e6e6e6)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+<h1 style="margin: 0; font-size: 34px; line-height: 41px; font-weight: 700">Subscriptions</h1>
+<sc-if value="{{hasSubs}}" hint-placeholder-val="{{true}}"><p style="margin: 0; font-size: 15px; color: var(--textSecondary, #6b6b6b); font-variant-numeric: tabular-nums">{{subsSummary}}</p></sc-if>
+</div>
+<sc-if value="{{hasFilter}}" hint-placeholder-val="{{false}}">
+<button onClick="{{clearFilter}}" style="align-self: flex-start; height: 36px; padding: 0 12px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; background: var(--brand, #b3db5f); color: var(--onAccent, #1a1a1a); display: flex; align-items: center; gap: 6px">{{filterName}}<svg viewBox="0 0 24 24" aria-label="Clear filter" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round"><path d="M7 7l10 10M17 7L7 17"></path></svg></button>
+</sc-if>
+<sc-if value="{{hasSubs}}" hint-placeholder-val="{{true}}">
+<div style="background: var(--surface, #ffffff); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<sc-for list="{{subsList}}" as="u" hint-placeholder-count="6">
+<button onClick="{{u.open}}" class="sl-rise" style="animation-delay: {{u.dl}}; width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px; box-sizing: border-box">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 8px; background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; flex-shrink: 0; overflow: hidden"><sc-if value="{{u.nf}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 40 40" role="img" aria-label="Netflix logo" style="width: 100%; height: 100%; display: block"><rect width="40" height="40" rx="9" fill="#000000"></rect><path d="M13 8h4.2l6.6 17.6V8H28v24.2c-1.4-.2-2.8-.3-4.2-.4L17.2 14.6v17.2c-1.4.1-2.8.3-4.2.5z" fill="#E50914"></path></svg></sc-if><sc-if value="{{u.sp}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" role="img" aria-label="Spotify logo" style="width: 72%; height: 72%; display: block"><circle cx="12" cy="12" r="12" fill="#1ED760"></circle><path d="M5.8 9.1c4.1-1.2 8.9-.9 12.4 1.2M6.6 12.6c3.4-1 7.1-.7 10 1M7.4 15.9c2.6-.7 5.5-.5 7.7.8" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{u.hasLg}}" hint-placeholder-val="{{false}}"><img src="{{u.lg}}" alt="" style="width: 100%; height: 100%; display: block"></sc-if><sc-if value="{{u.plain}}" hint-placeholder-val="{{true}}">{{u.init}}</sc-if></span>
+<span style="flex: 1; display: flex; flex-direction: column; padding: 12px 0; min-width: 0; box-shadow: {{u.line}}">
+<span style="font-size: 17px; line-height: 22px; font-weight: 600">{{u.name}}</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 15px; line-height: 20px; color: var(--textSecondary, #6b6b6b)"><span style="width: 8px; height: 8px; border-radius: 999px; background: {{u.dot}}; flex-shrink: 0"></span>{{u.sub}}</span>
+</span>
+<span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">{{u.amount}}<span style="font-size: 12px; font-weight: 500; color: var(--textSecondary, #6b6b6b)">{{u.per}}</span></span>
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; flex-shrink: 0; fill: none; stroke: var(--textSecondary, #6b6b6b); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M9.5 6l6 6-6 6"></path></svg>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}"><div class="sl-fade" style="margin: auto 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<img src="blob/510c779a5535c6f26284b147b368a100.png" alt="" style="width: 196px; max-width: 100%; height: auto; display: block; margin-bottom: 8px">
+<h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">No subscriptions yet</h2>
+<p style="margin: 0; font-size: 16px; line-height: 21px; color: var(--textSecondary, #6b6b6b)">Import a bank statement and we’ll spot the payments that repeat. Nothing is added until you confirm it.</p>
+<button onClick="{{goImport}}" style="margin-top: 12px; align-self: stretch; height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a); display: flex; align-items: center; justify-content: center; gap: 8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"></path><path d="M14 3v5h5v3"></path><circle cx="16.5" cy="16.5" r="3.5"></circle><path d="M19 19l2.5 2.5"></path></svg>Import bank statement</button>
+<button onClick="{{openManual}}" style="align-self: stretch; height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600; background: var(--surface, #ffffff); color: var(--textPrimary, #1a1a1a); display: flex; align-items: center; justify-content: center; gap: 8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg>Add one manually</button>
+</div></sc-if>
+</div>
+</sc-if>
+
+<!-- CHAT -->
+<sc-if value="{{tabChat}}" hint-placeholder-val="{{false}}">
+<div class="sl-fade" style="position: absolute; inset: 0; display: flex; flex-direction: column">
+<div style="padding: 54px 20px 8px; display: flex; flex-direction: column; gap: 2px">
+<div style="height: 44px"></div>
+<h1 style="margin: 0; font-size: 34px; line-height: 41px; font-weight: 700">Chat</h1>
+</div>
+<div class="scr" ref="{{chatRef}}" style="flex: 1; overflow-y: auto; padding: 8px 20px 12px; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{chatFresh}}" hint-placeholder-val="{{true}}">
+<div class="sl-fade" style="margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding: 0 8px">
+<img src="blob/798c8c220dc250049fc0442b5ee1681e.png" alt="" style="flex-shrink: 0; width: 212px; max-width: 100%; height: auto; display: block">
+<p style="margin: 0; font-size: 16px; line-height: 21px; color: var(--textSecondary, #6b6b6b)">{{chatHello}}</p>
+</div>
+</sc-if>
+<sc-if value="{{chatStarted}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{messages}}" as="m" hint-placeholder-count="2">
+<sc-if value="{{m.user}}" hint-placeholder-val="{{false}}">
+<div class="sl-bub-me" style="align-self: flex-end; max-width: 80%; padding: 10px 14px; border-radius: 20px 20px 6px 20px; background: var(--brand, #b3db5f); color: var(--onAccent, #1a1a1a); font-size: 16px; line-height: 21px">{{m.text}}</div>
+</sc-if>
+<sc-if value="{{m.bot}}" hint-placeholder-val="{{true}}">
+<div class="sl-bub-ai" style="align-self: flex-start; max-width: 88%; padding: 12px 14px; border-radius: 20px 20px 20px 6px; background: var(--surface, #ffffff); font-size: 16px; line-height: 21px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<sc-if value="{{m.unsure}}" hint-placeholder-val="{{false}}"><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--confidenceLowBg, #eceef1); color: var(--confidenceLow, #555b66); font-size: 12px; font-weight: 500">Not sure</span></sc-if>
+<span>{{m.text}}</span>
+<sc-if value="{{m.hasBig}}" hint-placeholder-val="{{false}}"><span style="font-size: 22px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">{{m.big}}<span style="font-size: 15px; font-weight: 500; color: var(--textSecondary, #6b6b6b)">{{m.bigSub}}</span></span></sc-if>
+<sc-if value="{{m.hasList}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; border-radius: 14px; background: var(--fill, #f0f0f0); padding: 4px 12px">
+<sc-for list="{{m.list}}" as="r" hint-placeholder-count="3">
+<button onClick="{{r.open}}" style="border: 0; background: none; font: inherit; color: inherit; text-align: left; display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 8px 0; box-shadow: {{r.line}}">
+<span style="display: flex; align-items: center; gap: 8px; width: 100%"><span style="width: 8px; height: 8px; border-radius: 999px; background: {{r.dot}}; flex-shrink: 0"></span><span style="flex: 1; font-size: 15px; font-weight: 600">{{r.name}}</span><span style="font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">{{r.amount}}</span></span>
+<span style="font-size: 13px; line-height: 18px; color: var(--textSecondary, #6b6b6b); padding-left: 16px">{{r.sub}}</span>
+<sc-if value="{{r.hasBar}}" hint-placeholder-val="{{false}}"><span style="margin-left: 16px; height: 6px; border-radius: 999px; background: {{r.dot}}; width: {{r.w}}"></span></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{m.hasNote}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; line-height: 18px; color: var(--textSecondary, #6b6b6b)">{{m.note}}</span></sc-if>
+<sc-if value="{{m.hasConfirm}}" hint-placeholder-val="{{false}}">
+<div style="border-radius: 16px; border: 1px solid var(--separator, #e6e6e6); padding: 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 8px; background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font-weight: 600">{{m.cInit}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 600">{{m.cName}}</span><span style="font-size: 13px; color: var(--textSecondary, #6b6b6b)">{{m.cSub}}</span></span>
+<span style="font-weight: 600; font-variant-numeric: tabular-nums">{{m.cAmount}}</span>
+</div>
+<sc-if value="{{m.cPending}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; gap: 8px">
+<button onClick="{{m.ok}}" style="flex: 1; height: 44px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">Add subscription</button>
+<button onClick="{{m.no}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a)">Cancel</button>
+</div>
+</sc-if>
+<sc-if value="{{m.cDone}}" hint-placeholder-val="{{false}}"><span style="font-size: 15px; font-weight: 600; color: {{m.cFg}}">{{m.cResult}}</span></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{m.hasAction}}" hint-placeholder-val="{{false}}"><button onClick="{{m.action}}" style="align-self: flex-start; height: 40px; padding: 0 14px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; background: var(--fill, #f0f0f0); color: var(--textButton, #11281a)">{{m.actionLabel}}</button></sc-if>
+</div>
+</sc-if>
+</sc-for>
+</sc-if>
+<sc-if value="{{typing}}" hint-placeholder-val="{{false}}">
+<div aria-label="Thinking" class="sl-bub-ai" style="align-self: flex-start; padding: 14px 16px; border-radius: 20px 20px 20px 6px; background: var(--surface, #ffffff); display: flex; gap: 4px">
+<span style="width: 7px; height: 7px; border-radius: 999px; background: var(--textSecondary, #6b6b6b); animation: sl-dot 1s infinite"></span><span style="width: 7px; height: 7px; border-radius: 999px; background: var(--textSecondary, #6b6b6b); animation: sl-dot 1s .15s infinite"></span><span style="width: 7px; height: 7px; border-radius: 999px; background: var(--textSecondary, #6b6b6b); animation: sl-dot 1s .3s infinite"></span>
+</div>
+</sc-if>
+</div>
+<div style="padding: 8px 20px 112px; display: flex; flex-direction: column; gap: 8px">
+<div class="scr" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px">
+<sc-for list="{{chips}}" as="ch" hint-placeholder-count="4">
+<button onClick="{{ch.send}}" class="sl-rise" style="flex-shrink: 0; height: 40px; padding: 0 14px; border: 1px solid var(--separator, #e6e6e6); border-radius: 999px; font: inherit; font-size: 15px; background: var(--surface, #ffffff); color: var(--textPrimary, #1a1a1a); white-space: nowrap">{{ch.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<label for="sl-chat" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask about your subscriptions</label>
+<input id="sl-chat" value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onDraftKey}}" placeholder="Ask about your subscriptions" class="sl-chatin" style="flex: 1; height: 48px; border: 1.5px solid color-mix(in srgb, var(--textSecondary, #6b6b6b) 45%, transparent); border-radius: 999px; padding: 0 18px; box-sizing: border-box; font: inherit; font-size: 16px; background: var(--surfaceElevated, #ffffff); color: var(--textPrimary, #1a1a1a); box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04)); outline: none; min-width: 0">
+<button onClick="{{sendDraft}}" aria-label="Send" style="width: 48px; height: 48px; border: 0; border-radius: 999px; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- SETTINGS -->
+<sc-if value="{{tabSettings}}" hint-placeholder-val="{{false}}">
+<div class="scr sl-fade" style="position: absolute; inset: 0; overflow-y: auto; padding: 54px 20px 120px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 44px"></div><h1 style="margin: 0; font-size: 34px; line-height: 41px; font-weight: 700">Settings</h1></div>
+
+<button onClick="{{openPaywall}}" style="border: 0; font: inherit; color: inherit; text-align: left; display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 24px; background: var(--surface, #ffffff); box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<img src="blob/f24b6170607ed086a9a32bb7b9705eb9.svg" alt="" style="width: 44px; height: 44px; display: block; flex-shrink: 0">
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 17px; line-height: 22px; font-weight: 600">{{proTitle}}</span><span style="font-size: 15px; line-height: 20px; color: var(--textSecondary, #6b6b6b)">{{proSub}}</span></span>
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; fill: none; stroke: var(--textSecondary, #6b6b6b); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M9.5 6l6 6-6 6"></path></svg>
+</button>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; padding: 0 4px; font-size: 14px; font-weight: 500; color: var(--textSecondary, #6b6b6b)">Notifications</h2>
+<div style="background: var(--surface, #ffffff); border-radius: 24px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px; box-shadow: inset 0 -1px 0 var(--separator, #e6e6e6)">
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 17px; font-weight: 600">Reminders</span><span style="font-size: 15px; color: var(--textSecondary, #6b6b6b)">2 days before each charge</span></span>
+<button role="switch" aria-checked="{{notif}}" aria-label="Reminders" onClick="{{toggleNotif}}" style="width: 51px; height: 31px; border: 0; border-radius: 999px; padding: 2px; background: {{notifSw.bg}}; display: flex; justify-content: {{notifSw.pos}}"><span style="width: 27px; height: 27px; border-radius: 999px; background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.2)"></span></button>
+</div>
+<button onClick="{{testReminder}}" style="width: 100%; border: 0; background: none; font: inherit; color: var(--textButton, #11281a); text-align: left; min-height: 56px; padding: 0 16px; font-size: 17px; font-weight: 600">Send a test reminder</button>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; padding: 0 4px; font-size: 14px; font-weight: 500; color: var(--textSecondary, #6b6b6b)">Appearance</h2>
+<div style="background: var(--surface, #ffffff); border-radius: 24px; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px">
+<span style="flex: 1; font-size: 17px; font-weight: 600">Dark mode</span>
+<button role="switch" aria-checked="{{isDark}}" aria-label="Dark mode" onClick="{{toggleDark}}" style="width: 51px; height: 31px; border: 0; border-radius: 999px; padding: 2px; background: {{darkSw.bg}}; display: flex; justify-content: {{darkSw.pos}}"><span style="width: 27px; height: 27px; border-radius: 999px; background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.2)"></span></button>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; padding: 0 4px; font-size: 14px; font-weight: 500; color: var(--textSecondary, #6b6b6b)">Paywall variant (for usability sessions)</h2>
+<div role="radiogroup" aria-label="Paywall variant" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 999px; background: var(--fill, #f0f0f0)">
+<sc-for list="{{variants}}" as="v" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{v.sel}}" onClick="{{v.pick}}" style="height: 44px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; background: {{v.bg}}; color: {{v.fg}}">{{v.name}}</button>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; padding: 0 4px; font-size: 14px; font-weight: 500; color: var(--textSecondary, #6b6b6b)">Data and privacy</h2>
+<div style="background: var(--surface, #ffffff); border-radius: 24px; overflow: hidden">
+<p style="margin: 0; padding: 14px 16px; display: flex; gap: 8px; font-size: 15px; line-height: 20px; box-shadow: inset 0 -1px 0 var(--separator, #e6e6e6)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z"></path><rect x="9" y="11" width="6" height="4.5" rx="1"></rect><path d="M10.2 11V9.6a1.8 1.8 0 0 1 3.6 0V11"></path></svg>Your statement never leaves your phone. No account, no bank login.</p>
+<button onClick="{{goImport}}" style="width: 100%; border: 0; background: none; font: inherit; color: var(--textButton, #11281a); text-align: left; min-height: 56px; padding: 0 16px; font-size: 17px; font-weight: 600; box-shadow: inset 0 -1px 0 var(--separator, #e6e6e6)">Import another statement</button>
+<button onClick="{{restart}}" style="width: 100%; border: 0; background: none; font: inherit; color: var(--danger, #b4432f); text-align: left; min-height: 56px; padding: 0 16px; font-size: 17px; font-weight: 600">Start over (delete all data)</button>
+</div>
+</section>
+</div>
+</sc-if>
+
+<nav aria-label="Tabs" style="position: absolute; left: 20px; right: 20px; bottom: 28px; height: 64px; border-radius: 999px; padding: 4px; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: color-mix(in srgb, var(--surfaceElevated, #ffffff) 86%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08)), 0 0 0 1px var(--separator, #e6e6e6)">
+<button onClick="{{tabs.home.go}}" aria-label="Home" style="border: 0; font: inherit; border-radius: 999px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{tabs.home.bg}}; color: {{tabs.home.fg}}">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round"><path d="M3.5 11L12 4l8.5 7v9a1 1 0 0 1-1 1H15v-6h-6v6H4.5a1 1 0 0 1-1-1v-9z"></path></svg>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600">Home</span></button>
+<button onClick="{{tabs.subs.go}}" aria-label="Subscriptions" style="border: 0; font: inherit; border-radius: 999px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{tabs.subs.bg}}; color: {{tabs.subs.fg}}">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><rect x="4" y="9" width="16" height="11" rx="2"></rect><path d="M6 6h12M8 3h8"></path></svg>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600">Subscriptions</span></button>
+<button onClick="{{tabs.chat.go}}" aria-label="Chat" style="border: 0; font: inherit; border-radius: 999px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{tabs.chat.bg}}; color: {{tabs.chat.fg}}">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"></path></svg>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600">Chat</span></button>
+<button onClick="{{tabs.settings.go}}" aria-label="Settings" style="border: 0; font: inherit; border-radius: 999px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{tabs.settings.bg}}; color: {{tabs.settings.fg}}">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path><circle cx="12" cy="12" r="6.5"></circle></svg>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600">Settings</span></button>
+</nav>
+</div>
+</sc-if>
+
+<!-- ============ DETAIL ============ -->
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 54px 20px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; background: var(--background, #f5f5f5); animation: sl-up .42s cubic-bezier(.2,.9,.25,1)">
+<div style="display: flex; align-items: center; justify-content: flex-end; height: 44px; margin: 0 -8px">
+<button onClick="{{closeDetail}}" aria-label="Close" style="width: 44px; height: 44px; margin-right: 8px; border: 0; padding: 0; border-radius: 999px; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a); display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<div style="display: flex; align-items: center; gap: 14px; align-self: stretch">
+<span aria-hidden="true" style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 14px; background: var(--surface, #ffffff); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; overflow: hidden"><sc-if value="{{d.nf}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 40 40" role="img" aria-label="Netflix logo" style="width: 100%; height: 100%; display: block"><rect width="40" height="40" rx="9" fill="#000000"></rect><path d="M13 8h4.2l6.6 17.6V8H28v24.2c-1.4-.2-2.8-.3-4.2-.4L17.2 14.6v17.2c-1.4.1-2.8.3-4.2.5z" fill="#E50914"></path></svg></sc-if><sc-if value="{{d.sp}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" role="img" aria-label="Spotify logo" style="width: 72%; height: 72%; display: block"><circle cx="12" cy="12" r="12" fill="#1ED760"></circle><path d="M5.8 9.1c4.1-1.2 8.9-.9 12.4 1.2M6.6 12.6c3.4-1 7.1-.7 10 1M7.4 15.9c2.6-.7 5.5-.5 7.7.8" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{d.hasLg}}" hint-placeholder-val="{{false}}"><img src="{{d.lg}}" alt="" style="width: 100%; height: 100%; display: block"></sc-if><sc-if value="{{d.plain}}" hint-placeholder-val="{{true}}">{{d.init}}</sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; overflow-wrap: anywhere">{{d.name}}</h1>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--textSecondary, #6b6b6b)"><span style="width: 8px; height: 8px; border-radius: 999px; background: {{d.dot}}"></span>{{d.cat}}</span>
+</span>
+</div>
+<div style="align-self: stretch; margin-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 6px"><span style="font-size: 34px; line-height: 41px; font-weight: 700; font-variant-numeric: tabular-nums">{{d.amount}}</span><span style="font-size: 17px; color: var(--textSecondary, #6b6b6b)">{{d.per}}</span></p>
+<span style="font-size: 15px; color: var(--textSecondary, #6b6b6b); font-variant-numeric: tabular-nums">{{d.year}}</span>
+</span>
+<button onClick="{{d.edit}}" style="flex-shrink: 0; height: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a)">Edit</button>
+</div>
+</div>
+
+<div style="background: var(--surface, #ffffff); border-radius: 24px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; box-shadow: inset 0 -1px 0 var(--separator, #e6e6e6)"><span style="flex: 1; color: var(--textSecondary, #6b6b6b); font-size: 15px">Next charge</span><span style="font-size: 17px; font-weight: 600">{{d.next}}</span></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; box-shadow: inset 0 -1px 0 var(--separator, #e6e6e6)"><span style="flex: 1; color: var(--textSecondary, #6b6b6b); font-size: 15px">Billing</span><span style="font-size: 17px; font-weight: 600">{{d.billing}}</span></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; box-shadow: inset 0 -1px 0 var(--separator, #e6e6e6)"><span style="flex: 1; color: var(--textSecondary, #6b6b6b); font-size: 15px">In your statement</span><span style="font-size: 13px; font-weight: 600; text-align: right; overflow-wrap: anywhere">{{d.raw}}</span></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px">
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 17px; font-weight: 600">Remind me</span><span style="font-size: 15px; color: var(--textSecondary, #6b6b6b)">{{d.remSub}}</span></span>
+<button role="switch" aria-checked="{{d.rem}}" aria-label="Remind me 2 days before" onClick="{{d.toggleRem}}" style="width: 51px; height: 31px; border: 0; border-radius: 999px; padding: 2px; background: {{d.remBg}}; display: flex; justify-content: {{d.remPos}}"><span style="width: 27px; height: 27px; border-radius: 999px; background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.2)"></span></button>
+</div>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; padding: 0 4px; font-size: 17px; font-weight: 600">Price history</h2>
+<div style="background: var(--surface, #ffffff); border-radius: 24px; padding: 8px 16px">
+<sc-for list="{{d.hist}}" as="h" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 48px; box-shadow: {{h.line}}">
+<span style="flex: 1; font-size: 15px; color: var(--textSecondary, #6b6b6b)">{{h.label}}</span>
+<sc-if value="{{h.up}}" hint-placeholder-val="{{false}}"><span style="display: flex; align-items: center; gap: 4px; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--warning, #ff9c1c)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5V13M12 16.3v.2"></path></svg>{{h.upText}}</span></sc-if>
+<span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">{{h.amount}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; padding: 0 4px; font-size: 17px; font-weight: 600">How to cancel</h2>
+<div style="background: var(--surface, #ffffff); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{d.steps}}" as="s" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 24px; height: 24px; border-radius: 999px; background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0">{{s.n}}</span><span style="font-size: 15px; line-height: 20px; padding-top: 2px">{{s.text}}</span></div>
+</sc-for>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: var(--textSecondary, #6b6b6b)">We never cancel anything for you. You stay in control.</p>
+</div>
+</section>
+<button onClick="{{d.remove}}" style="height: 52px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600; background: none; color: var(--danger, #b4432f)">Remove from Subloop</button>
+</div>
+</sc-if>
+
+<!-- ============ EDIT / ADD SHEET ============ -->
+<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeSheet}}" class="sl-dim" style="position: absolute; inset: 0; background: rgba(0,0,0,0.35)"></div>
+<div role="dialog" aria-label="{{sheetTitle}}" style="position: absolute; left: 0; right: 0; bottom: 0; top: 60px; border-radius: 24px 24px 0 0; background: var(--surfaceElevated, #ffffff); padding: 8px 20px 34px; display: flex; flex-direction: column; gap: 16px; animation: sl-up .38s cubic-bezier(.2,.9,.25,1); overflow-y: auto" class="scr">
+<span aria-hidden="true" style="align-self: center; width: 36px; height: 5px; border-radius: 999px; background: var(--separator, #e6e6e6)"></span>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<button onClick="{{closeSheet}}" style="height: 44px; border: 0; background: none; font: inherit; font-size: 17px; color: var(--textButton, #11281a); padding: 0">Cancel</button>
+<h2 style="margin: 0; font-size: 17px; font-weight: 600">{{sheetTitle}}</h2>
+<button onClick="{{saveSheet}}" style="height: 44px; border: 0; background: none; font: inherit; font-size: 17px; font-weight: 600; color: var(--textButton, #11281a); padding: 0">Save</button>
+</div>
+<sc-if value="{{form.hasRaw}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 13px; color: var(--textSecondary, #6b6b6b)">In your statement: {{form.raw}}</p></sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="sl-name" style="font-size: 13px; color: var(--textSecondary, #6b6b6b); padding: 0 4px">Name</label><input id="sl-name" value="{{form.name}}" onChange="{{form.onName}}" placeholder="For example, Netflix" style="height: 52px; border: 0; border-radius: 16px; padding: 0 16px; font: inherit; font-size: 17px; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a); outline: none"></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="sl-amt" style="font-size: 13px; color: var(--textSecondary, #6b6b6b); padding: 0 4px">Amount, ₴</label><input id="sl-amt" inputmode="numeric" value="{{form.amount}}" onChange="{{form.onAmount}}" style="height: 52px; border: 0; border-radius: 16px; padding: 0 16px; font: inherit; font-size: 17px; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a); outline: none; min-width: 0"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="sl-day" style="font-size: 13px; color: var(--textSecondary, #6b6b6b); padding: 0 4px">Charged on day</label><input id="sl-day" inputmode="numeric" value="{{form.day}}" onChange="{{form.onDay}}" style="height: 52px; border: 0; border-radius: 16px; padding: 0 16px; font: inherit; font-size: 17px; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a); outline: none; min-width: 0"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: var(--textSecondary, #6b6b6b); padding: 0 4px">Billing</span>
+<div role="radiogroup" aria-label="Billing" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 999px; background: var(--fill, #f0f0f0)">
+<sc-for list="{{form.cycles}}" as="cy" hint-placeholder-count="2"><button role="radio" aria-checked="{{cy.sel}}" onClick="{{cy.pick}}" style="height: 44px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; background: {{cy.bg}}; color: {{cy.fg}}">{{cy.name}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: var(--textSecondary, #6b6b6b); padding: 0 4px">Category</span>
+<div role="radiogroup" aria-label="Category" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{form.cats}}" as="k" hint-placeholder-count="8"><button role="radio" aria-checked="{{k.sel}}" onClick="{{k.pick}}" style="height: 40px; padding: 0 12px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; display: flex; align-items: center; gap: 6px; background: {{k.bg}}; color: {{k.fg}}; font-weight: {{k.fw}}"><span style="width: 8px; height: 8px; border-radius: 999px; background: {{k.color}}"></span>{{k.name}}</button></sc-for>
+</div>
+</div>
+<sc-if value="{{form.hasError}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 15px; color: var(--danger, #b4432f)">{{form.error}}</p></sc-if>
+</div>
+</sc-if>
+
+<!-- ============ PAYWALL ============ -->
+<sc-if value="{{isPaywall}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; background: var(--background, #f5f5f5); padding: 54px 20px 34px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; animation: sl-up .42s cubic-bezier(.2,.9,.25,1)">
+<div style="display: flex; justify-content: flex-end; height: 44px; margin-right: -8px">
+<button onClick="{{closePaywall}}" aria-label="Close" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a); display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round"><path d="M7 7l10 10M17 7L7 17"></path></svg></button>
+</div>
+<img src="blob/f24b6170607ed086a9a32bb7b9705eb9.svg" alt="" style="width: 64px; height: 64px; display: block">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700">Subloop Pro</h1>
+<p style="margin: 0; font-size: 16px; line-height: 21px; color: var(--textSecondary, #6b6b6b)">The basics stay free: import, AI review, Home and reminders.</p>
+</div>
+<div style="background: var(--surface, #ffffff); border-radius: 24px; padding: 8px 16px">
+<sc-for list="{{proFeatures}}" as="f" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-shadow: {{f.line}}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: var(--accentText, #487100); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span style="font-size: 17px">{{f.text}}</span></div>
+</sc-for>
+</div>
+<sc-if value="{{notPurchased}}" hint-placeholder-val="{{true}}">
+<div style="border-radius: 24px; padding: 16px; background: var(--surface, #ffffff); box-shadow: 0 0 0 2px var(--brand, #b3db5f); display: flex; flex-direction: column; gap: 4px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: var(--brand, #b3db5f); color: var(--onAccent, #1a1a1a)">{{pw.tag}}</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 700; font-variant-numeric: tabular-nums">{{pw.price}}<span style="font-size: 17px; font-weight: 500; color: var(--textSecondary, #6b6b6b)">{{pw.per}}</span></span>
+<span style="font-size: 15px; line-height: 20px; color: var(--textSecondary, #6b6b6b)">{{pw.terms}}</span>
+</div>
+<button onClick="{{buy}}" style="height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">{{pw.cta}}</button>
+<button onClick="{{closePaywall}}" style="height: 44px; border: 0; background: none; font: inherit; font-size: 17px; font-weight: 600; color: var(--textButton, #11281a)">Not now</button>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: var(--textSecondary, #6b6b6b); text-align: center">No free trial that turns into a charge. Test mode: no real payment is made.</p>
+</sc-if>
+<sc-if value="{{purchased}}" hint-placeholder-val="{{false}}">
+<div style="border-radius: 24px; padding: 20px; background: var(--confidenceHighBg, #eef7d2); color: var(--confidenceHigh, #487100); display: flex; gap: 12px; align-items: flex-start">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; fill: currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5" style="fill: none; stroke: var(--confidenceHighBg, #eef7d2); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 600">You have Subloop Pro</span><span style="font-size: 15px; line-height: 20px">Test purchase, no money was charged.</span></span>
+</div>
+<button onClick="{{closePaywall}}" style="height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">Done</button>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ iOS SYSTEM ALERT ============ -->
+<sc-if value="{{showSysAlert}}" hint-placeholder-val="{{false}}">
+<div class="sl-dim" style="position: absolute; inset: 0; z-index: 20; background: rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center">
+<div role="alertdialog" aria-label="Subloop would like to send you notifications" style="width: 270px; border-radius: 14px; overflow: hidden; background: {{sysA.bg}}; backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); color: {{sysA.fg}}; font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif; text-align: center; animation: sl-pop .28s cubic-bezier(.3,1.3,.5,1)">
+<div style="padding: 19px 16px 18px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 17px; line-height: 22px; font-weight: 600">“Subloop” Would Like to Send You Notifications</span>
+<span style="font-size: 13px; line-height: 18px">Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.</span>
+</div>
+<div style="display: flex; border-top: 0.5px solid {{sysA.sep}}">
+<button onClick="{{sysDeny}}" style="flex: 1; height: 44px; border: 0; background: none; font: inherit; font-size: 17px; color: {{sysA.blue}}; border-right: 0.5px solid {{sysA.sep}}">Don’t Allow</button>
+<button onClick="{{sysAllow}}" style="flex: 1; height: 44px; border: 0; background: none; font: inherit; font-size: 17px; font-weight: 600; color: {{sysA.blue}}">Allow</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ NOTIFICATION + TOAST ============ -->
+<sc-if value="{{showBanner}}" hint-placeholder-val="{{false}}">
+<button onClick="{{openBanner}}" aria-label="{{banner.aria}}" style="position: absolute; top: 14px; left: 10px; right: 10px; border: 0; font: inherit; color: inherit; text-align: left; border-radius: 24px; padding: 14px; background: color-mix(in srgb, var(--surfaceElevated, #ffffff) 92%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 12px 32px rgba(0,0,0,0.18); display: flex; gap: 12px; align-items: flex-start; animation: sl-drop .5s cubic-bezier(.3,1.25,.5,1)">
+<img src="blob/f24b6170607ed086a9a32bb7b9705eb9.svg" alt="" style="width: 38px; height: 38px; display: block; flex-shrink: 0">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; justify-content: space-between"><span style="font-size: 15px; font-weight: 600">Subloop</span><span style="font-size: 13px; color: var(--textSecondary, #6b6b6b)">now</span></span>
+<span style="font-size: 15px; line-height: 20px; font-weight: 600">{{banner.title}}</span>
+<span style="font-size: 15px; line-height: 20px; color: var(--textSecondary, #6b6b6b)">{{banner.body}}</span>
+</span>
+</button>
+</sc-if>
+<sc-if value="{{showToast}}" hint-placeholder-val="{{false}}">
+<div role="status" class="sl-toast" style="position: absolute; left: 50%; bottom: 110px; transform: translateX(-50%); max-width: 320px; padding: 12px 18px; border-radius: 999px; background: var(--textPrimary, #1a1a1a); color: var(--background, #f5f5f5); font-size: 15px; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.2)">{{toast}}</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;},&quot;start&quot;:{&quot;editor&quot;:null},&quot;paywall&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;A&quot;,&quot;B&quot;],&quot;default&quot;:&quot;A&quot;},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+var SL_CATS = [
+  ['Streaming', 'var(--categoryStreaming, #d0477f)'],
+  ['Music', 'var(--categoryMusic, #3d8a00)'],
+  ['Cloud', 'var(--categoryCloud, #257de0)'],
+  ['AI tools', 'var(--categoryAITools, #d9601c)'],
+  ['Software', 'var(--categorySoftware, #23968b)'],
+  ['Fitness', 'var(--categoryFitness, #6a4ce2)'],
+  ['News', 'var(--categoryNews, #a87400)'],
+  ['Other', 'var(--categoryOther, #62676f)']
+];
+function slColor(cat) { for (var i = 0; i < SL_CATS.length; i++) if (SL_CATS[i][0] === cat) return SL_CATS[i][1]; return SL_CATS[7][1]; }
+var APPLE_STEPS = ['Open Settings on your iPhone and tap your name.', 'Tap Subscriptions and choose this one.', 'Tap Cancel subscription. It stays active until the paid period ends.'];
+function slSeed() {
+  return [
+    { id: 'spotify', name: 'Spotify', init: 'S', cat: 'Music', amount: 299, day: 6, cycle: 'mo', conf: 'high', raw: 'SPOTIFY P2F8C1 STOCKHOLM', why: 'Charged on the 6th, 6 months in a row. The price went up from ₴200 to ₴299 in November.', hist: [['Sep', 200], ['Oct', 200], ['Nov', 299]], steps: ['Open spotify.com and log in.', 'Go to Account, then Manage your plan.', 'Tap Cancel Premium. You keep it until the end of the paid month.'] },
+    { id: 'icloud', name: 'iCloud+', init: 'i', cat: 'Cloud', amount: 119, day: 7, cycle: 'mo', conf: 'high', raw: 'APPLE.COM/BILL ICLOUD', why: 'Charged ₴119 on the 7th, 8 months in a row.', hist: [['Sep', 119], ['Oct', 119], ['Nov', 119]], steps: APPLE_STEPS },
+    { id: 'netflix', name: 'Netflix', init: 'N', cat: 'Streaming', amount: 299, day: 9, cycle: 'mo', conf: 'high', raw: 'NETFLIX.COM AMSTERDAM', why: 'Charged ₴299 on the 9th, 5 months in a row.', hist: [['Sep', 299], ['Oct', 299], ['Nov', 299]], steps: ['Open netflix.com and go to Account.', 'Tap Cancel membership.', 'Confirm. You can watch until the end of the billing period.'] },
+    { id: 'megogo', name: 'MEGOGO', init: 'M', cat: 'Streaming', amount: 199, day: 12, cycle: 'mo', conf: 'high', raw: 'MEGOGO.NET KYIV', why: 'Charged ₴199 on the 12th, 4 months in a row.', hist: [['Sep', 199], ['Oct', 199], ['Nov', 199]], steps: ['Open megogo.net and go to your Profile.', 'Open Subscriptions and choose this plan.', 'Tap Turn off auto-renewal.'] },
+    { id: 'youtube', name: 'YouTube Premium', init: 'Y', cat: 'Streaming', amount: 149, day: 18, cycle: 'mo', conf: 'high', raw: 'GOOGLE *YOUTUBEPREMIUM', why: 'Charged ₴149 on the 18th, 7 months in a row.', hist: [['Sep', 149], ['Oct', 149], ['Nov', 149]], steps: ['Open the YouTube app and tap your picture.', 'Go to Purchases and memberships.', 'Choose Premium, then Deactivate.'] },
+    { id: 'chatgpt', name: 'ChatGPT Plus', init: 'C', cat: 'AI tools', amount: 840, day: 21, cycle: 'mo', conf: 'medium', raw: 'OPENAI *CHATGPT SUBSCR', why: 'Charged on the 21st, 3 months in a row. The amount moves a little each month, so it is probably paid in dollars.', hist: [['Sep', 826], ['Oct', 838], ['Nov', 840]], steps: ['Open chatgpt.com and go to Settings.', 'Open Account, then Manage.', 'Tap Cancel plan.'] },
+    { id: 'appstore', name: 'App Store app', init: 'A', cat: 'Software', amount: 99, day: 25, cycle: 'mo', conf: 'medium', raw: 'APPLE.COM/BILL', why: '₴99 on the 25th, 3 months in a row. Apple doesn’t say which app it is. Rename it if you know.', hist: [['Sep', 99], ['Oct', 99], ['Nov', 99]], steps: APPLE_STEPS },
+    { id: 'gym', name: 'LIQPAY*SPORTLIFE', init: 'L', cat: 'Fitness', amount: 1050, day: 1, cycle: 'mo', conf: 'low', raw: 'LIQPAY*SPORTLIFE', why: '₴1,050 on the 1st, twice. We don’t know this name. Is it a gym membership?', hist: [['Oct', 1050], ['Nov', 1050]], steps: ['Ask at the gym front desk or in its app.', 'Memberships often need notice in writing.', 'Check your contract for the notice period.'] },
+    { id: 'paypal', name: 'PAYPAL *XYZ', init: 'P', cat: 'Other', amount: 245, day: 14, cycle: 'mo', conf: 'low', raw: 'PAYPAL *XYZ', why: '₴245 twice, 30 days apart. PayPal hides the real shop name. Do you know what this is?', hist: [['Oct', 245], ['Nov', 245]], steps: ['Open paypal.com and go to Settings.', 'Open Payments, then Automatic payments.', 'Find this shop and tap Cancel.'] },
+    { id: 'rozetka', name: 'Rozetka', init: 'R', cat: 'Other', amount: 1299, day: 3, cycle: 'mo', conf: 'low', raw: 'ROZETKA.UA', why: 'Charged once, on 3 Nov. This looks like a one-time purchase, not a subscription.', hist: [['Nov', 1299]], steps: ['One-time purchases don’t need cancelling.'] }
+  ].map(function (s) { s.status = 'pending'; s.rem = (s.id === 'spotify' || s.id === 'netflix'); return s; });
+}
+function slLogo(id) {
+  if (id === 'chatgpt') return 'blob/a87a73072c8fbd5347768980f4fa0053.png';
+  if (id === 'rozetka') return 'blob/82c9994fc652a22ab26e1f9878a777d7.png';
+  var g = {
+    icloud: '<rect width="40" height="40" rx="9" fill="#ffffff"/><path d="M13 28h15.5a5.5 5.5 0 0 0 .6-11 7.5 7.5 0 0 0-14.3 2.2A4.5 4.5 0 0 0 13 28z" fill="#3b9cf5"/>',
+    megogo: '<rect width="40" height="40" rx="9" fill="#111111"/><text x="20" y="25" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="9.5" letter-spacing="-.3" fill="#ffffff">MEGOGO</text>',
+    youtube: '<rect width="40" height="40" rx="9" fill="#ffffff"/><rect x="7" y="11" width="26" height="18" rx="5.5" fill="#ff0000"/><path d="M17.5 15.5v9l7.5-4.5z" fill="#ffffff"/>',
+    chatgpt: '<rect width="40" height="40" rx="9" fill="#000000"/><g fill="none" stroke="#ffffff" stroke-width="2.2"><ellipse cx="20" cy="20" rx="10" ry="4.6"/><ellipse cx="20" cy="20" rx="10" ry="4.6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="10" ry="4.6" transform="rotate(120 20 20)"/></g>',
+    appstore: '<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1ec5fb"/><stop offset="1" stop-color="#1a6dfb"/></linearGradient></defs><rect width="40" height="40" rx="9" fill="url(#a)"/><g stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><path d="M22.5 10.5L14 25.5M17.5 10.5L26 25.5M11 22h18M12.5 29l1.5-2.5"/></g>',
+    paypal: '<rect width="40" height="40" rx="9" fill="#ffffff"/><text x="21" y="28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="22" fill="#009cde">P</text><text x="19" y="26" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="22" fill="#003087">P</text>',
+    rozetka: '<rect width="40" height="40" rx="9" fill="#00a046"/><circle cx="20" cy="20" r="10" fill="#ffffff"/><circle cx="16.5" cy="18" r="1.6" fill="#00a046"/><circle cx="23.5" cy="18" r="1.6" fill="#00a046"/><path d="M15.5 22.5c2.4 2.6 6.6 2.6 9 0" fill="none" stroke="#00a046" stroke-width="2" stroke-linecap="round"/>'
+  }[id];
+  return g ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">' + g + '</svg>') : '';
+}
+function slMoney(n) { return '₴' + Math.round(n).toLocaleString('en-US'); }
+function slDays(d) { return d > 5 ? d - 5 : d + 26; }
+function slShort(d) { var x = slDays(d); if (x === 1) return 'Tomorrow'; if (x === 2) return 'In 2 days'; return d + (d > 5 ? ' Dec' : ' Jan'); }
+function slLong(d) { var x = slDays(d); var date = d + (d > 5 ? ' Dec' : ' Jan'); if (x === 1) return 'Tomorrow, ' + date; if (x === 2) return 'In 2 days, ' + date; return date; }
+function slOrd(d) { var s = ['th', 'st', 'nd', 'rd']; var v = d % 100; return d + (s[(v - 20) % 10] || s[v] || s[0]); }
+function slMonthly(s) { return s.cycle === 'yr' ? s.amount / 12 : s.amount; }
+var SL_SEP = 'inset 0 -1px 0 var(--separator, #e6e6e6)';
+var SL_CHIPS = ['How much do I spend on streaming?', 'What can I cancel?', 'What charges this week?', 'Add Duolingo ₴249 on the 15th'];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign(this.fresh(), this.startAt(props.start));
+  }
+  startAt(k) {
+    // Opens the prototype on one screen. Used by the screen artboards below the prototype.
+    if (!k || k === 'onb1') return {};
+    var reviewed = slSeed().map(function (s) {
+      s.status = s.conf === 'low' ? (s.id === 'rozetka' ? 'rejected' : 'pending') : 'confirmed';
+      return s;
+    });
+    var app = function (extra) { return Object.assign({ screen: 'tabs', tab: 'home', subs: reviewed, notif: true }, extra || {}); };
+    var map = {
+      onb2: { onb: 2 },
+      onb3: { onb: 3 },
+      notif: { onb: 3, sysAlert: true },
+      import: { screen: 'import' },
+      processing: { screen: 'processing', procStep: 1 },
+      review: { screen: 'review' },
+      home: app(),
+      homeMenu: app({ menu: true }),
+      reminder: app({ banner: { id: 'spotify', title: 'Spotify · ₴299 · charges in 2 days', body: 'Renews on 6 Dec. Tap to review.' } }),
+      subs: app({ tab: 'subs' }),
+      subsEmpty: app({ tab: 'subs', subs: [] }),
+      chat: app({ tab: 'chat' }),
+      settings: app({ tab: 'settings' }),
+      homeDark: app({ dark: true }),
+      detail: app({ detail: 'spotify' }),
+      add: app({ sheet: { mode: 'add' }, form: { name: '', amount: '', day: '15', cycle: 'mo', cat: 'Other', raw: '' } }),
+      paywallA: app({ screen: 'paywall', tab: 'settings', variant: 'A' }),
+      paywallB: app({ screen: 'paywall', tab: 'settings', variant: 'B' })
+    };
+    return map[k] || {};
+  }
+  fresh() {
+    return { screen: 'onb', onb: 1, tab: 'home', method: 'csv', bank: 'monobank', subs: slSeed(), notif: false, dark: null, hide: false, menu: false,
+      detail: null, detailFrom: 'tabs', sheet: null, form: null, filter: null, variant: null, purchased: false, banner: null, toast: null, sysAlert: false,
+      messages: [{ bot: true, text: 'Ask about your subscriptions. I only read what is on this phone, and I never change anything without your OK.' }],
+      draft: '', typing: false, procStep: 0 };
+  }
+  componentWillUnmount() { (this.timers || []).forEach(clearTimeout); }
+  later(fn, ms) { this.timers = this.timers || []; this.timers.push(setTimeout(fn, ms)); }
+  componentDidUpdate() { if (this.chatEl) this.chatEl.scrollTop = this.chatEl.scrollHeight; }
+  flash(text) { var self = this; this.setState({ toast: text }); this.later(function () { if (self.state.toast === text) self.setState({ toast: null }); }, 2400); }
+  setSub(id, patch) { this.setState({ subs: this.state.subs.map(function (s) { return s.id === id ? Object.assign({}, s, patch) : s; }) }); }
+  findSub(id) { return this.state.subs.filter(function (s) { return s.id === id; })[0]; }
+  confirmed() { return this.state.subs.filter(function (s) { return s.status === 'confirmed'; }); }
+  openDetail(id, from) { this.setState({ detail: id, detailFrom: from || 'tabs', menu: false, banner: null }); }
+  startImport() {
+    var self = this;
+    if (this.state.method === 'manual') { this.openManual(); return; }
+    this.setState({ screen: 'processing', procStep: 0 });
+    this.later(function () { self.setState({ procStep: 1 }); }, 700);
+    this.later(function () { self.setState({ procStep: 2 }); }, 1400);
+    this.later(function () { self.setState({ screen: 'review', procStep: 3 }); }, 2200);
+  }
+  openManual() { this.setState({ menu: false, sheet: { mode: 'add' }, form: { name: '', amount: '', day: '15', cycle: 'mo', cat: 'Other', raw: '' } }); }
+  openEdit(id) { var s = this.findSub(id); this.setState({ sheet: { mode: 'edit', id: id }, form: { name: s.name, amount: String(s.amount), day: String(s.day), cycle: s.cycle, cat: s.cat, raw: s.raw } }); }
+  saveSheet() {
+    var f = this.state.form, sh = this.state.sheet;
+    var amt = parseInt(String(f.amount).replace(/[^\d]/g, ''), 10), day = parseInt(f.day, 10);
+    if (!f.name.trim()) { this.setState({ form: Object.assign({}, f, { error: 'Add a name.' }) }); return; }
+    if (!amt) { this.setState({ form: Object.assign({}, f, { error: 'Add the amount in hryvnias.' }) }); return; }
+    if (!(day >= 1 && day <= 31)) { this.setState({ form: Object.assign({}, f, { error: 'Day should be from 1 to 31.' }) }); return; }
+    var patch = { name: f.name.trim(), amount: amt, day: day, cycle: f.cycle, cat: f.cat, status: 'confirmed' };
+    if (sh.mode === 'edit') { this.setSub(sh.id, Object.assign({ init: patch.name.charAt(0).toUpperCase() }, patch)); this.setState({ sheet: null }); this.flash('Saved ' + patch.name); return; }
+    var s = Object.assign({ src: 'user', id: 'm' + Date.now(), init: patch.name.charAt(0).toUpperCase(), conf: 'high', raw: 'Added by you', why: 'Added by you.', hist: [], steps: ['Look for this service in your bank app or email receipts.', 'Cancel in the service’s account settings.'], rem: this.state.notif }, patch);
+    var into = this.state.screen === 'import' ? { screen: 'tabs', tab: 'subs' } : {};
+    this.setState(Object.assign({ subs: this.state.subs.concat([s]), sheet: null }, into));
+    this.flash('Added ' + s.name);
+  }
+  send(text) {
+    var self = this; text = (text || '').trim(); if (!text) return;
+    var msgs = this.state.messages.concat([{ user: true, text: text }]);
+    this.setState({ messages: msgs, draft: '', typing: true });
+    this.later(function () { self.setState({ typing: false, messages: self.state.messages.concat([self.reply(text)]) }); }, 900);
+  }
+  reply(text) {
+    var t = text.toLowerCase(), subs = this.confirmed();
+    if (!subs.length && !/add|додай/.test(t)) return { bot: true, text: 'You have no confirmed subscriptions yet, so I have nothing to count.', action: 'import', actionLabel: 'Import a statement' };
+    if (/stream|стрім/.test(t)) {
+      var st = subs.filter(function (s) { return s.cat === 'Streaming'; });
+      var tot = st.reduce(function (a, s) { return a + slMonthly(s); }, 0), mx = Math.max.apply(null, st.map(slMonthly).concat([1]));
+      return { bot: true, text: 'Streaming is ' + st.length + ' subscriptions:', big: slMoney(tot), bigSub: ' / month · ' + slMoney(tot * 12) + ' / year', list: st.map(function (s) { return { id: s.id, name: s.name, amount: slMoney(slMonthly(s)), sub: 'Next: ' + slLong(s.day), w: Math.round(slMonthly(s) / mx * 100) + '%' }; }) };
+    }
+    if (/cancel|save|скасу|економ/.test(t)) {
+      var list = [], ids = subs.map(function (s) { return s.id; });
+      if (ids.indexOf('netflix') > -1 && ids.indexOf('megogo') > -1) { list.push({ id: 'megogo', name: 'MEGOGO', amount: '₴199', sub: 'Overlaps with Netflix: both are streaming' }); }
+      if (ids.indexOf('spotify') > -1) list.push({ id: 'spotify', name: 'Spotify', amount: '₴299', sub: 'Price went up from ₴200 in November' });
+      var gym = subs.filter(function (s) { return s.id === 'gym'; })[0];
+      if (gym) list.push({ id: 'gym', name: gym.name, amount: '₴1,050', sub: 'Your biggest one. Still going?' });
+      if (!list.length) return { bot: true, text: 'Nothing stands out: no duplicates or price rises right now.' };
+      return { bot: true, text: 'These might be worth a look:', list: list, note: 'This is only a suggestion. We never cancel anything for you.' };
+    }
+    if (/week|soon|тижн/.test(t)) {
+      var wk = subs.filter(function (s) { return slDays(s.day) <= 7; }).sort(function (a, b) { return slDays(a.day) - slDays(b.day); });
+      if (!wk.length) return { bot: true, text: 'Nothing charges in the next 7 days.' };
+      var sum = wk.reduce(function (a, s) { return a + s.amount; }, 0);
+      return { bot: true, text: wk.length + ' charges in the next 7 days:', big: slMoney(sum), bigSub: ' in total', list: wk.map(function (s) { return { id: s.id, name: s.name, amount: slMoney(s.amount), sub: slLong(s.day) + (s.rem ? ' · reminder on' : '') }; }), action: 'remindWeek', actionLabel: 'Remind me about all' };
+    }
+    if (/\$|usd|eur|€|долар/.test(t)) return { bot: true, unsure: true, text: 'We count everything in hryvnias for now. Tell me the amount in ₴, for example “Add Duolingo ₴249 on the 15th”.' };
+    var m = text.match(/(?:add|додай)\s+(.+?)\s+₴?\s*(\d[\d,]*)\s*(?:₴|uah|грн|hryvnias)?(?:.*?(\d{1,2}))?/i);
+    if (m) {
+      var name = m[1].replace(/\s+(for|за)$/i, ''), amt = parseInt(m[2].replace(/,/g, ''), 10), day = m[3] ? parseInt(m[3], 10) : null;
+      if (!day || day > 31) return { bot: true, unsure: true, text: 'On which day of the month is ' + name + ' charged? For example “Add ' + name + ' ₴' + amt + ' on the 15th”.' };
+      return { bot: true, text: 'Add this subscription? Nothing is saved until you say so.', confirm: { name: name, amount: amt, day: day, state: 'pending' } };
+    }
+    return { bot: true, unsure: true, text: 'I’m not sure what you mean. I can tell you what you spend, what charges soon, what could go, or add a subscription. Try a suggestion below.' };
+  }
+  chatAction(kind) {
+    var self = this;
+    if (kind === 'import') { this.setState({ screen: 'import' }); return; }
+    if (kind === 'remindWeek') {
+      this.setState({ notif: true, subs: this.state.subs.map(function (s) { return (s.status === 'confirmed' && slDays(s.day) <= 7) ? Object.assign({}, s, { rem: true }) : s; }) });
+      this.later(function () { self.setState({ messages: self.state.messages.concat([{ bot: true, text: 'Done. You’ll get a reminder 2 days before each of these.' }]) }); }, 300);
+    }
+  }
+  resolveConfirm(i, ok) {
+    var msgs = this.state.messages.slice(), m = Object.assign({}, msgs[i]), c = Object.assign({}, m.confirm);
+    c.state = ok ? 'added' : 'cancelled'; m.confirm = c; msgs[i] = m;
+    var patch = { messages: msgs };
+    if (ok) patch.subs = this.state.subs.concat([{ src: 'user', id: 'c' + Date.now(), name: c.name, init: c.name.charAt(0).toUpperCase(), cat: 'Other', amount: c.amount, day: c.day, cycle: 'mo', conf: 'high', raw: 'Added in chat', why: 'Added in chat.', hist: [], steps: ['Cancel in the service’s account settings.'], status: 'confirmed', rem: this.state.notif }]);
+    this.setState(patch);
+  }
+  testReminder() {
+    var self = this, c = this.confirmed().sort(function (a, b) { return slDays(a.day) - slDays(b.day); });
+    var s = c.filter(function (x) { return slDays(x.day) >= 2; })[0] || c[0];
+    if (!s) { this.flash('Add a subscription first'); return; }
+    this.setState({ banner: { id: s.id, title: s.name + ' · ' + slMoney(s.amount) + ' · charges in 2 days', body: 'Renews on ' + s.day + (s.day > 5 ? ' Dec' : ' Jan') + '. Tap to review.' } });
+    this.later(function () { self.setState({ banner: null }); }, 7000);
+  }
+
+  renderVals() {
+    var self = this, st = this.state, scr = st.screen;
+    var theme = st.dark === null ? (this.props.theme || 'light') : (st.dark ? 'dark' : 'light');
+    var variant = st.variant || this.props.paywall || 'A';
+    var hide = st.hide, money = function (n) { return hide ? '₴••••' : slMoney(n); };
+    var subs = this.confirmed();
+    var month = subs.reduce(function (a, s) { return a + slMonthly(s); }, 0);
+    var ids = subs.map(function (s) { return s.id; });
+    var pendingLow = st.subs.filter(function (s) { return s.status === 'pending'; });
+    var go = function (patch) { return function () { self.setState(patch); }; };
+    var seg = function (sel) { return { bg: sel ? 'var(--surfaceElevated, #ffffff)' : 'transparent', fg: sel ? 'var(--textPrimary, #1a1a1a)' : 'var(--textSecondary, #6b6b6b)' }; };
+    var sw = function (on) { return { bg: on ? 'var(--success, #487100)' : 'var(--separator, #e6e6e6)', pos: on ? 'flex-end' : 'flex-start' }; };
+
+    // onboarding
+    var dots = [1, 2, 3].map(function (n) { return { go: go({ onb: n }), label: 'Page ' + n + ' of 3', w: n === st.onb ? '20px' : '8px', bg: n === st.onb ? 'var(--brand, #b3db5f)' : 'var(--textSecondary, #6b6b6b)', op: n === st.onb ? 1 : 0.45 }; });
+    var exSubs = [['Netflix', 399, 'Streaming'], ['Spotify', 199, 'Music'], ['iCloud+', 119, 'Cloud'], ['ChatGPT Plus', 840, 'AI tools'], ['LinkedIn Premium', 1250, 'Software'], ['Gym', 1050, 'Fitness']].map(function (r) { return { name: r[0], amount: slMoney(r[1]), color: slColor(r[2]) }; });
+
+    // import
+    var mdefs = [['csv', '≡', 'Bank statement (CSV)', 'Export it from your bank app'], ['shot', '▣', 'Screenshots', 'Of your bank’s list of payments'], ['manual', '+', 'Add manually', 'Type in one subscription']];
+    var methods = mdefs.map(function (m, i) { return { sel: st.method === m[0], pick: go({ method: m[0] }), glyph: m[1], title: m[2], sub: m[3], line: i < 2 ? SL_SEP : 'none' }; });
+    var banks = ['monobank', 'PrivatBank'].map(function (b) { var s = seg(st.bank === b); return { name: b, sel: st.bank === b, pick: go({ bank: b }), bg: s.bg, fg: s.fg }; });
+    var importCta = st.method === 'csv' ? 'Import ' + st.bank + ' statement' : st.method === 'shot' ? 'Choose screenshots' : 'Add manually';
+
+    // processing
+    var stepsTxt = [st.method === 'shot' ? 'Reading text from 3 screenshots' : 'Read 214 transactions from ' + st.bank, 'Looking for payments that repeat', 'Checking names and amounts'];
+    var procSteps = stepsTxt.map(function (t, i) { var done = st.procStep > i; return { text: t, mark: done ? '✓' : '', dot: done ? 'var(--brand, #b3db5f)' : 'var(--fill, #f0f0f0)', fg: done || st.procStep === i ? 'var(--textPrimary, #1a1a1a)' : 'var(--textSecondary, #6b6b6b)' }; });
+
+    // review
+    var card = function (s) {
+      var pend = s.status === 'pending', conf = s.status === 'confirmed', rej = s.status === 'rejected';
+      return { isCard: true, isHeader: false, init: s.init, nf: s.id === 'netflix', sp: s.id === 'spotify', lg: slLogo(s.id), hasLg: !!slLogo(s.id), plain: s.id !== 'netflix' && s.id !== 'spotify' && !slLogo(s.id), name: s.name, line2: s.name === s.raw ? slShort(s.day) + ' · ' + s.cat : s.raw, amount: slMoney(s.amount), per: s.cycle === 'yr' ? '/yr' : '/mo',
+        pending: pend, done: !pend, isConfirmed: conf, isRejected: rej, hi: s.conf === 'high', med: s.conf === 'medium', low: s.conf === 'low', why: s.why, op: rej ? 0.6 : 1,
+        confirmLabel: s.conf === 'low' ? 'Yes, it is' : 'Confirm',
+        statusText: conf ? 'Added · next ' + slShort(s.day) : 'Not a subscription', statusFg: conf ? 'var(--success, #487100)' : 'var(--textSecondary, #6b6b6b)',
+        confirm: function () { self.setSub(s.id, { status: 'confirmed' }); }, reject: function () { self.setSub(s.id, { status: 'rejected' }); },
+        undo: function () { self.setSub(s.id, { status: 'pending' }); }, edit: function () { self.openEdit(s.id); } };
+    };
+    var sure = st.subs.filter(function (s) { return s.conf !== 'low' && s.src !== 'user'; });
+    var unsure = st.subs.filter(function (s) { return s.conf === 'low'; });
+    var reviewItems = [{ isHeader: true, isCard: false, title: 'Likely subscriptions', sub: sure.length + ' payments that repeat on a schedule' }].concat(sure.map(card))
+      .concat([{ isHeader: true, isCard: false, title: 'AI isn’t sure', sub: 'These stay out of your totals until you decide.' }]).concat(unsure.map(card));
+    reviewItems.forEach(function (it, i) { it.dl = Math.min(i * 50, 500) + 'ms'; });
+    var all = sure.concat(unsure), checked = all.filter(function (s) { return s.status !== 'pending'; }).length;
+    var highPending = sure.filter(function (s) { return s.status === 'pending' && s.conf === 'high'; }).length;
+
+    // home
+    var upcoming = subs.filter(function (s) { return slDays(s.day) <= 7; }).sort(function (a, b) { return slDays(a.day) - slDays(b.day); });
+    var weekSum = upcoming.reduce(function (a, s) { return a + s.amount; }, 0);
+    var C = 2 * Math.PI * 68, start = 0;
+    var catRaw = SL_CATS.map(function (c) { return { name: c[0], color: c[1], v: subs.filter(function (s) { return s.cat === c[0]; }).reduce(function (a, s) { return a + slMonthly(s); }, 0) }; }).filter(function (c) { return c.v > 0; });
+    var cats = catRaw.map(function (c) {
+      var len = month ? c.v / month * C : 0, sg = Math.max(len - 2, 0);
+      var o = { name: c.name, color: c.color, amount: money(c.v), pct: Math.round(c.v / month * 100) + '%', dash: sg.toFixed(2) + ' ' + (C - sg).toFixed(2), offset: (-(start + 1)).toFixed(2), open: go({ tab: 'subs', filter: c.name }) };
+      start += len; return o;
+    });
+
+    // subs list
+    var listSrc = subs.filter(function (s) { return !st.filter || s.cat === st.filter; }).sort(function (a, b) { return slDays(a.day) - slDays(b.day); });
+    var row = function (s, i, arr) { return { init: s.init, nf: s.id === 'netflix', sp: s.id === 'spotify', lg: slLogo(s.id), hasLg: !!slLogo(s.id), plain: s.id !== 'netflix' && s.id !== 'spotify' && !slLogo(s.id), name: s.name, dot: slColor(s.cat), when: s.cat + ' · ' + slShort(s.day), sub: s.cat + ' · ' + slShort(s.day), amount: money(s.amount), per: s.cycle === 'yr' ? '/yr' : '/mo', bell: s.rem && st.notif, line: 'none', dl: Math.min(i * 40, 400) + 'ms', open: function () { self.openDetail(s.id); } }; };
+
+    // detail
+    var d = null, ds = st.detail ? this.findSub(st.detail) : null;
+    if (ds) {
+      var h = ds.hist.map(function (x, i, arr) { var prev = i ? arr[i - 1][1] : x[1]; var up = x[1] > prev && x[1] - prev > 5; return { label: x[0] + ' 2026', amount: slMoney(x[1]), up: up, upText: up ? '+' + slMoney(x[1] - prev) : '', line: 'inset 0 -1px 0 var(--separator, #e6e6e6)' }; });
+      h.push({ label: 'Next · ' + slLong(ds.day), amount: slMoney(ds.amount), up: false, upText: '', line: 'none' });
+      var remOn = ds.rem && st.notif;
+      d = { init: ds.init, nf: ds.id === 'netflix', sp: ds.id === 'spotify', lg: slLogo(ds.id), hasLg: !!slLogo(ds.id), plain: ds.id !== 'netflix' && ds.id !== 'spotify' && !slLogo(ds.id), name: ds.name, cat: ds.cat, dot: slColor(ds.cat), amount: money(ds.amount), per: ds.cycle === 'yr' ? '/ year' : '/ month', year: ds.cycle === 'yr' ? '' : money(ds.amount * 12) + ' a year',
+        next: slLong(ds.day), billing: (ds.cycle === 'yr' ? 'Yearly' : 'Monthly') + ', on the ' + slOrd(ds.day), raw: ds.raw, rem: remOn,
+        remSub: remOn ? '2 days before, at 10:00' : (st.notif ? 'Off for this one' : 'Notifications are off'), remBg: sw(remOn).bg, remPos: sw(remOn).pos,
+        toggleRem: function () { if (!st.notif) { self.setState({ notif: true }); self.setSub(ds.id, { rem: true }); self.flash('Reminders on'); } else self.setSub(ds.id, { rem: !ds.rem }); },
+        hist: h, steps: ds.steps.map(function (t, i) { return { n: i + 1, text: t }; }),
+        edit: function () { self.openEdit(ds.id); },
+        remove: function () { self.setSub(ds.id, { status: 'rejected' }); self.setState({ detail: null }); self.flash('Removed ' + ds.name); } };
+    }
+
+    // sheet
+    var f = st.form, form = null;
+    if (f) {
+      var setF = function (k) { return function (e) { var p = {}; p[k] = e.target.value; p.error = null; self.setState({ form: Object.assign({}, self.state.form, p) }); }; };
+      form = { name: f.name, amount: f.amount, day: f.day, raw: f.raw, hasRaw: !!f.raw && st.sheet && st.sheet.mode === 'edit', onName: setF('name'), onAmount: setF('amount'), onDay: setF('day'), hasError: !!f.error, error: f.error || '',
+        cycles: [['mo', 'Monthly'], ['yr', 'Yearly']].map(function (c) { var s = seg(f.cycle === c[0]); return { name: c[1], sel: f.cycle === c[0], bg: s.bg, fg: s.fg, pick: function () { self.setState({ form: Object.assign({}, self.state.form, { cycle: c[0] }) }); } }; }),
+        cats: SL_CATS.map(function (c) { var on = f.cat === c[0]; return { name: c[0], color: c[1], sel: on, bg: on ? 'var(--brand, #b3db5f)' : 'var(--fill, #f0f0f0)', fg: on ? 'var(--onAccent, #1a1a1a)' : 'var(--textPrimary, #1a1a1a)', fw: on ? 600 : 400, pick: function () { self.setState({ form: Object.assign({}, self.state.form, { cat: c[0] }) }); } }; }) };
+    }
+
+    // chat
+    var messages = st.messages.map(function (m, i) {
+      var o = { user: !!m.user, bot: !!m.bot, text: m.text, unsure: !!m.unsure, hasBig: !!m.big, big: m.big || '', bigSub: m.bigSub || '', hasNote: !!m.note, note: m.note || '',
+        hasList: !!(m.list && m.list.length), list: (m.list || []).map(function (r, j, arr) { var s = self.findSub(r.id); return { name: r.name, amount: r.amount, sub: r.sub, dot: slColor(s ? s.cat : 'Other'), hasBar: !!r.w, w: r.w || '0', line: j < arr.length - 1 ? SL_SEP : 'none', open: function () { self.openDetail(r.id); } }; }),
+        hasAction: !!m.action, actionLabel: m.actionLabel || '', action: function () { self.chatAction(m.action); }, hasConfirm: !!m.confirm };
+      if (m.confirm) { var c = m.confirm; o.cInit = c.name.charAt(0).toUpperCase(); o.cName = c.name; o.cSub = 'Monthly, on the ' + slOrd(c.day) + ' · Other'; o.cAmount = slMoney(c.amount) + '/mo'; o.cPending = c.state === 'pending'; o.cDone = c.state !== 'pending'; o.cResult = c.state === 'added' ? '✓ Added. You’ll see it on Home.' : 'Not added.'; o.cFg = c.state === 'added' ? 'var(--success, #487100)' : 'var(--textSecondary, #6b6b6b)'; o.ok = function () { self.resolveConfirm(i, true); }; o.no = function () { self.resolveConfirm(i, false); }; }
+      return o;
+    });
+
+    var tab = function (k) { var on = st.tab === k; return { go: go({ tab: k, menu: false, filter: k === 'subs' ? st.filter : null }), bg: on ? 'var(--fill, #f0f0f0)' : 'transparent', fg: on ? 'var(--accentText, #487100)' : 'var(--textSecondary, #6b6b6b)' }; };
+    var isTabs = scr === 'tabs' && !st.detail;
+    var pw = variant === 'A'
+      ? { tag: 'Monthly', price: '₴79', per: ' / month', terms: 'Renews monthly. Cancel any time in App Store settings, in two taps.', cta: 'Subscribe for ₴79/month' }
+      : { tag: 'One-time purchase', price: '₴599', per: ' once', terms: 'Pay once, keep Pro for good. No subscription to remember.', cta: 'Buy Pro for ₴599' };
+
+    return {
+      theme: theme, isDark: theme === 'dark',
+      isOnb: scr === 'onb' && !st.detail, onb1: st.onb === 1, onb2: st.onb === 2, onb3: st.onb === 3, dots: dots, exSubs: exSubs,
+      next: go({ onb: st.onb + 1 }), goImport: go({ screen: 'import', detail: null, menu: false }),
+      allowNotif: go({ sysAlert: true }), denyNotif: go({ notif: false, screen: 'import' }),
+      showSysAlert: !!st.sysAlert,
+      sysA: theme === 'dark' ? { bg: 'rgba(37,37,37,0.92)', fg: '#ffffff', sep: 'rgba(84,84,88,0.65)', blue: '#0a84ff' } : { bg: 'rgba(242,242,242,0.92)', fg: '#000000', sep: 'rgba(60,60,67,0.36)', blue: '#007aff' },
+      sysAllow: function () { self.setState({ sysAlert: false, notif: true, screen: 'import' }); self.flash('Notifications are on'); },
+      sysDeny: go({ sysAlert: false, notif: false, screen: 'import' }),
+      isImport: scr === 'import' && !st.detail, methods: methods, banks: banks, showBanks: st.method === 'csv', importCta: importCta,
+      later: go({ screen: 'tabs', tab: 'home' }), startImport: function () { self.startImport(); },
+      isProcessing: scr === 'processing', procTitle: st.method === 'shot' ? 'Reading your screenshots…' : 'Reading your statement…', procSteps: procSteps,
+      isReview: scr === 'review' && !st.detail, reviewItems: reviewItems, progress: checked + ' of ' + all.length + ' checked',
+      reviewTitle: 'We found ' + all.length + ' payments that repeat', canBulk: highPending > 1, bulkLabel: 'Confirm all ' + highPending + ' high-confidence',
+      confirmAllHigh: function () { self.setState({ subs: self.state.subs.map(function (s) { return (s.status === 'pending' && s.conf === 'high') ? Object.assign({}, s, { status: 'confirmed' }) : s; }) }); },
+      doneLabel: subs.length ? 'Done · ' + subs.length + ' confirmed' : 'Done', finishReview: go({ screen: 'tabs', tab: 'home' }), reviewBack: go({ screen: 'import' }),
+      isTabs: isTabs, tabHome: st.tab === 'home', tabSubs: st.tab === 'subs', tabChat: st.tab === 'chat', tabSettings: st.tab === 'settings',
+      tabs: { home: tab('home'), subs: tab('subs'), chat: tab('chat'), settings: tab('settings') },
+      isEmpty: subs.length === 0, hasSubs: subs.length > 0, activeLabel: subs.length + ' active',
+      hidden: hide, shown: !hide, hideLabel: hide ? 'Show amounts' : 'Hide amounts', toggleHide: go({ hide: !hide }),
+      monthTotal: money(month), yearTotal: money(month * 12), hasRise: ids.indexOf('spotify') > -1, openSpotify: function () { self.openDetail('spotify'); },
+      hasPending: pendingLow.length > 0, pendingTitle: 'AI found ' + pendingLow.length + ' payment' + (pendingLow.length === 1 ? '' : 's') + ' to check', openReview: go({ screen: 'review' }),
+      upcoming: upcoming.map(row).map(function (r) { r.line = 'none'; return r; }), noUpcoming: !upcoming.length, weekLabel: 'Next 7 days', cats: cats,
+      hasOverlap: ids.indexOf('netflix') > -1 && ids.indexOf('megogo') > -1, openMegogo: function () { self.openDetail('megogo'); },
+      menuOpen: st.menu, toggleMenu: go({ menu: !st.menu }), menuImport: go({ menu: false, screen: 'import' }), menuManual: function () { self.openManual(); }, openManual: function () { self.openManual(); },
+      subsList: listSrc.map(row), subsSummary: subs.length ? subs.length + ' active · ' + money(month) + ' / month' : '0 active', hasFilter: !!st.filter, filterName: st.filter || '', clearFilter: go({ filter: null }),
+      messages: messages, typing: st.typing, chatFresh: st.messages.length === 1 && !st.typing, chatStarted: !(st.messages.length === 1 && !st.typing), chatHello: st.messages[0] ? st.messages[0].text : '', chips: SL_CHIPS.map(function (c) { return { label: c, send: function () { self.send(c); } }; }),
+      draft: st.draft, onDraft: function (e) { self.setState({ draft: e.target.value }); }, onDraftKey: function (e) { if (e.key === 'Enter') self.send(self.state.draft); }, sendDraft: function () { self.send(self.state.draft); },
+      chatRef: function (el) { self.chatEl = el; },
+      proTitle: st.purchased ? 'Subloop Pro is on' : 'Subloop Pro', proSub: st.purchased ? 'Test purchase · thank you' : 'Unlimited chat, widget, export',
+      openPaywall: go({ screen: 'paywall', purchased: st.purchased }),
+      notif: st.notif, notifSw: sw(st.notif), toggleNotif: go({ notif: !st.notif }), testReminder: function () { self.testReminder(); },
+      darkSw: sw(theme === 'dark'), toggleDark: go({ dark: theme !== 'dark' }),
+      variants: [['A', 'A · Monthly'], ['B', 'B · One-time']].map(function (v) { var s = seg(variant === v[0]); return { name: v[1], sel: variant === v[0], bg: s.bg, fg: s.fg, pick: go({ variant: v[0] }) }; }),
+      restart: function () { (self.timers || []).forEach(clearTimeout); var fr = self.fresh(); fr.dark = self.state.dark; self.setState(fr); },
+      isDetail: !!d, d: d || { hist: [], steps: [] }, closeDetail: go({ detail: null }), detailBack: st.screen !== 'tabs' ? 'Back' : ({ home: 'Home', subs: 'Subscriptions', chat: 'Chat', settings: 'Settings' }[st.tab] || 'Back'),
+      sheetOpen: !!st.sheet, sheetTitle: st.sheet && st.sheet.mode === 'edit' ? 'Edit subscription' : 'Add subscription', form: form || { cycles: [], cats: [] },
+      closeSheet: go({ sheet: null }), saveSheet: function () { self.saveSheet(); },
+      isPaywall: scr === 'paywall', pw: pw, purchased: st.purchased, notPurchased: !st.purchased, buy: function () { self.setState({ purchased: true }); },
+      closePaywall: go({ screen: 'tabs', tab: 'settings' }),
+      proFeatures: ['Unlimited chat questions', 'Home Screen widget', 'Export to CSV', 'Spending trends by month'].map(function (t, i) { return { text: t, line: i < 3 ? SL_SEP : 'none' }; }),
+      showBanner: !!st.banner, banner: st.banner ? Object.assign({ aria: st.banner.title + '. ' + st.banner.body }, st.banner) : {}, openBanner: function () { var id = st.banner.id; self.setState({ screen: 'tabs' }); self.openDetail(id); },
+      showToast: !!st.toast, toast: st.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>
